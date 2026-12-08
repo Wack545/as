@@ -1,275 +1,339 @@
-
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>A Little Message For You ❤️</title>
+    <title>A Little Message For You ❤️</title>
 
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="googlebot" content="noindex, nofollow">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow">
 
-  <meta property="og:title" content="">
-  <meta property="og:description" content="">
-  <meta property="og:image" content="">
-  <meta property="og:type" content="website">
+    <meta name="theme-color" content="#ffe0e9">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <style>
+        /* ==============================
+           Reset CSS
+        ============================== */
 
-    body {
-      font-family: sans-serif;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #ffe0e9, #fff0f3);
-      padding: 20px;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .container {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 25px;
-      padding: 35px 25px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(231, 84, 128, 0.15);
-    }
+        /* ==============================
+           Body
+        ============================== */
 
-    h1 {
-      color: #e75480;
-      font-size: 26px;
-      margin-bottom: 15px;
-    }
+        body {
+            font-family: sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
 
-    .subtitle {
-      color: #777;
-      font-size: 15px;
-      margin-bottom: 20px;
-      line-height: 1.7;
-    }
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-    .greeting {
-      width: 180px;
-      max-width: 100%;
-      margin: 15px auto 20px;
-      animation: greeting 2s infinite ease-in-out;
-    }
+            background: linear-gradient(135deg, #ffe0e9, #fff0f3);
 
-    .greeting svg {
-      width: 100%;
-      height: auto;
-    }
+            padding: 20px;
+        }
 
-    .message {
-      color: #555;
-      font-size: 16px;
-      line-height: 1.9;
-      margin-bottom: 25px;
-      white-space: pre-line;
-    }
+        /* ==============================
+           Main Container
+        ============================== */
 
-    .page {
-      display: none;
-    }
+        .container {
+            width: 100%;
+            max-width: 420px;
 
-    .page.active {
-      display: block;
-      animation: fadeIn 0.8s ease;
-    }
+            background: #ffffff;
 
-    button {
-      border: none;
-      outline: none;
-      background: #e75480;
-      color: white;
-      padding: 13px 28px;
-      border-radius: 30px;
-      font-size: 16px;
-      cursor: pointer;
-      box-shadow: 0 5px 15px rgba(231, 84, 128, 0.25);
-      transition: 0.3s;
-    }
+            border-radius: 25px;
+            padding: 35px 25px;
 
-    button:hover {
-      background: #d94370;
-      transform: translateY(-2px);
-    }
+            text-align: center;
 
-    .note {
-      background: #fff0f5;
-      border-radius: 15px;
-      padding: 15px;
-      margin-top: 20px;
-      color: #d94370;
-      font-size: 14px;
-      line-height: 1.8;
-      text-align: left;
-    }
+            box-shadow: 0 10px 30px rgba(231, 84, 128, 0.15);
+        }
 
-    .footer {
-      margin-top: 25px;
-      color: #bbb;
-      font-size: 12px;
-    }
+        /* ==============================
+           Heading
+        ============================== */
 
-    @keyframes greeting {
-      0%, 100% {
-        transform: translateY(0);
-      }
+        h1 {
+            color: #e75480;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
 
-      50% {
-        transform: translateY(-8px);
-      }
-    }
+        .subtitle {
+            color: #777;
+            font-size: 15px;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
+        /* ==============================
+           Greeting Animation
+        ============================== */
 
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+        .greeting {
+            width: 180px;
+            max-width: 100%;
 
-    @media (max-width: 380px) {
-      .container {
-        padding: 25px 18px;
-      }
+            margin: 15px auto 20px;
 
-      h1 {
-        font-size: 23px;
-      }
+            animation: greeting 2s infinite ease-in-out;
+        }
 
-      .message {
-        font-size: 15px;
-      }
-    }
-  </style>
+        .greeting svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ==============================
+           Message
+        ============================== */
+
+        .message {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.9;
+
+            margin-bottom: 25px;
+
+            white-space: pre-line;
+        }
+
+        /* ==============================
+           Page System
+        ============================== */
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* ==============================
+           Button
+        ============================== */
+
+        button {
+            border: none;
+            outline: none;
+
+            background: #e75480;
+            color: #ffffff;
+
+            padding: 13px 28px;
+
+            border-radius: 30px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 15px rgba(231, 84, 128, 0.25);
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d94370;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* ==============================
+           Note
+        ============================== */
+
+        .note {
+            background: #fff0f5;
+
+            border-radius: 15px;
+            padding: 15px;
+
+            margin-top: 20px;
+
+            color: #d94370;
+            font-size: 14px;
+            line-height: 1.8;
+
+            text-align: left;
+        }
+
+        /* ==============================
+           Footer
+        ============================== */
+
+        .footer {
+            margin-top: 25px;
+
+            color: #bbb;
+            font-size: 12px;
+        }
+
+        /* ==============================
+           Animations
+        ============================== */
+
+        @keyframes greeting {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==============================
+           Responsive Design
+        ============================== */
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .message {
+                font-size: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <div class="container">
+    <main class="container">
 
-    <!-- หน้าแรก -->
-    <div id="page1" class="page active">
+        <!-- ==========================
+             PAGE 1 : หน้าแรก
+        =========================== -->
 
-      <div class="greeting">
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="100" r="90" fill="#fff0f5"/>
+        <section id="page1" class="page active">
 
-          <!-- หัว -->
-          <circle cx="100" cy="70" r="35" fill="#ffd6b3"/>
+            <div class="greeting">
 
-          <!-- ผม -->
-          <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70"
-                fill="#49352b"/>
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
 
-          <!-- ตา -->
-          <circle cx="87" cy="72" r="3" fill="#333"/>
-          <circle cx="113" cy="72" r="3" fill="#333"/>
+                    <circle cx="100" cy="100" r="90" fill="#fff0f5" />
 
-          <!-- ปาก -->
-          <path d="M90 85 Q100 95 110 85"
-                stroke="#d66"
-                stroke-width="3"
-                fill="none"
-                stroke-linecap="round"/>
+                    <!-- หัว -->
+                    <circle cx="100" cy="70" r="35" fill="#ffd6b3" />
 
-          <!-- ตัว -->
-          <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z"
-                fill="#6c8ebf"/>
+                    <!-- ผม -->
+                    <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70" fill="#49352b" />
 
-          <!-- แขน -->
-          <path d="M65 125 Q35 110 45 85"
-                stroke="#ffd6b3"
-                stroke-width="13"
-                fill="none"
-                stroke-linecap="round"/>
+                    <!-- ตา -->
+                    <circle cx="87" cy="72" r="3" fill="#333" />
 
-          <path d="M135 125 Q165 110 155 85"
-                stroke="#ffd6b3"
-                stroke-width="13"
-                fill="none"
-                stroke-linecap="round"/>
-        </svg>
-      </div>
+                    <circle cx="113" cy="72" r="3" fill="#333" />
 
-      <h1>มีอะไรอยากบอก ❤️</h1>
+                    <!-- ปาก -->
+                    <path d="M90 85 Q100 95 110 85" stroke="#d66" stroke-width="3" fill="none" stroke-linecap="round" />
 
-      <p class="subtitle">
-        มีข้อความเล็ก ๆ อยากให้เธอลองอ่านดูครับ 😊
-      </p>
+                    <!-- ตัว -->
+                    <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z" fill="#6c8ebf" />
 
-      <button onclick="nextPage()">
-        กดอ่านข้อความ 💌
-      </button>
+                    <!-- แขนซ้าย -->
+                    <path d="M65 125 Q35 110 45 85" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
 
-      <div class="footer">
-        Made with ❤️ just for you
-      </div>
+                    <!-- แขนขวา -->
+                    <path d="M135 125 Q165 110 155 85" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
 
-    </div>
+                </svg>
+
+            </div>
+
+            <h1>มีอะไรอยากบอก ❤️</h1>
+
+            <p class="subtitle">
+                มีข้อความเล็ก ๆ อยากให้เธอลองอ่านดูครับ 😊
+            </p>
+
+            <button type="button" onclick="nextPage()">
+                กดอ่านข้อความ 💌
+            </button>
+
+            <div class="footer">
+                Made with ❤️ just for you
+            </div>
+
+        </section>
 
 
-    <!-- หน้าที่สอง -->
-    <div id="page2" class="page">
+        <!-- ==========================
+             PAGE 2 : หน้าที่สอง
+        =========================== -->
 
-      <div class="greeting">
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="100" r="90" fill="#fff0f5"/>
+        <section id="page2" class="page">
 
-          <!-- หัว -->
-          <circle cx="100" cy="70" r="35" fill="#ffd6b3"/>
+            <div class="greeting">
 
-          <!-- ผม -->
-          <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70"
-                fill="#49352b"/>
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
 
-          <!-- ตา -->
-          <circle cx="87" cy="72" r="3" fill="#333"/>
-          <circle cx="113" cy="72" r="3" fill="#333"/>
+                    <circle cx="100" cy="100" r="90" fill="#fff0f5" />
 
-          <!-- ปาก -->
-          <path d="M90 85 Q100 95 110 85"
-                stroke="#d66"
-                stroke-width="3"
-                fill="none"
-                stroke-linecap="round"/>
+                    <!-- หัว -->
+                    <circle cx="100" cy="70" r="35" fill="#ffd6b3" />
 
-          <!-- ตัว -->
-          <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z"
-                fill="#6c8ebf"/>
+                    <!-- ผม -->
+                    <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70" fill="#49352b" />
 
-          <!-- แขน -->
-          <path d="M65 125 Q35 110 45 85"
-                stroke="#ffd6b3"
-                stroke-width="13"
-                fill="none"
-                stroke-linecap="round"/>
+                    <!-- ตา -->
+                    <circle cx="87" cy="72" r="3" fill="#333" />
 
-          <path d="M135 125 Q165 110 155 85"
-                stroke="#ffd6b3"
-                stroke-width="13"
-                fill="none"
-                stroke-linecap="round"/>
-        </svg>
-      </div>
+                    <circle cx="113" cy="72" r="3" fill="#333" />
 
-      <h1>ขออนุญาตแนะนำตัวครับ ❤️</h1>
+                    <!-- ปาก -->
+                    <path d="M90 85 Q100 95 110 85" stroke="#d66" stroke-width="3" fill="none" stroke-linecap="round" />
 
-      <div class="message">
-สวัสดีครับ 😊
+                    <!-- ตัว -->
+                    <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z" fill="#6c8ebf" />
+
+                    <!-- แขนซ้าย -->
+                    <path d="M65 125 Q35 110 45 85" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
+
+                    <!-- แขนขวา -->
+                    <path d="M135 125 Q165 110 155 85" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
+
+                </svg>
+
+            </div>
+
+            <h1>ขออนุญาตแนะนำตัวครับ ❤️</h1>
+
+            <div class="message">สวัสดีครับ 😊
 
 ก่อนอื่นผมขออนุญาตแนะนำตัวนะครับ
 ผมชื่อ แว๊กกี้ นะครับ
@@ -277,36 +341,54 @@
 จริง ๆ แล้วผมอยากลองเข้ามาทำความรู้จักกับเธอครับ
 ไม่ได้มีเจตนาอะไรไม่ดีเลย
 แค่อยากขอโอกาสพูดคุย
-ทำความรู้จักกันมากขึ้นครับ ❤️
-      </div>
+ทำความรู้จักกันมากขึ้นครับ ❤️</div>
 
-      <div class="note">
-        <strong>อีกเรื่องหนึ่งครับ</strong><br>
-        หากไม่สะดวกคุยรบกวนกดหัวใจข้อความด้วยครับ<br>
-        และให้คิดว่าไอจีผมโดนแฮ็คนะครับ 🖥️<br>
-        หากสะดวกคุยรบกวนตอบกลับเป็นข้อความในหน้าแชทด้วยนะครับ 🙏
-      </div>
+            <div class="note">
 
-      <div class="footer">
-        Made with ❤️ just for you
-      </div>
+                <strong>อีกเรื่องหนึ่งครับ</strong>
 
-    </div>
+                <br>
 
-  </div>
+                หากไม่สะดวกคุยรบกวนกดหัวใจข้อความด้วยครับ
+
+                <br>
+
+                และให้คิดว่าไอจีผมโดนแฮ็คนะครับ 🖥️
+
+                <br>
+
+                หากสะดวกคุยรบกวนตอบกลับเป็นข้อความในหน้าแชทด้วยนะครับ 🙏
+
+            </div>
+
+            <div class="footer">
+                Made with ❤️ just for you
+            </div>
+
+        </section>
+
+    </main>
 
 
-  <script>
-    function nextPage() {
-      document.getElementById("page1").classList.remove("active");
-      document.getElementById("page2").classList.add("active");
+    <!-- ==============================
+         JAVASCRIPT
+    ============================== -->
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    }
-  </script>
+    <script>
+        function nextPage() {
+            const page1 = document.getElementById("page1");
+            const page2 = document.getElementById("page2");
+
+            page1.classList.remove("active");
+            page2.classList.add("active");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
 
 </body>
+
 </html>
