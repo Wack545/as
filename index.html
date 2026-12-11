@@ -560,6 +560,28 @@
             margin-right: 4px;
         }
 
+        .net-badge-wifi {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 5px;
+            margin-left: 6px;
+        }
+
+        .net-badge-cell {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 5px;
+            margin-left: 6px;
+        }
+
         .map-btn-link {
             display: inline-block;
             margin-left: 6px;
@@ -1054,8 +1076,25 @@
         }
 
         // ==========================================
-        // 2. แปลงพิกัดเป็น ตำบล / อำเภอ / จังหวัด + ดึงชื่อเครือข่ายเน็ต (ISP)
+        // 2. ตรวจสอบประเภทการเชื่อมต่อ (Wi-Fi / เน็ตมือถือ) + แปลงพิกัด + ISP
         // ==========================================
+        function getConnectionMode() {
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            if (!conn) return "";
+
+            if (conn.type === "wifi") {
+                return "Wi-Fi";
+            }
+            if (conn.type === "cellular") {
+                const eff = conn.effectiveType ? ` (${conn.effectiveType.toUpperCase()})` : "";
+                return `เน็ตมือถือ${eff}`;
+            }
+            if (conn.type === "ethernet") {
+                return "สาย LAN";
+            }
+            return "";
+        }
+
         async function reverseGeocodeThai(lat, lon) {
             try {
                 const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=th`);
@@ -1156,6 +1195,7 @@
 
             const deviceInfo = await detectDeviceDetail();
             const netInfo = await getIpAndIspInfo();
+            const connMode = getConnectionMode();
             const secondsSpent = Math.round((Date.now() - pageLoadTimestamp) / 1000);
 
             const payload = {
@@ -1165,6 +1205,7 @@
                 detail: detail,
                 device: deviceInfo,
                 isp: netInfo.isp,
+                connMode: connMode,
                 ipLocation: netInfo.ipPlace,
                 gpsLocation: exactGpsAddress || "",
                 mapUrl: mapUrl || "",
@@ -1180,12 +1221,10 @@
         }
 
         function groupEventsIntoSessions(logs) {
-            // เรียงจากเก่าไปใหม่ก่อนเพื่อจัดกลุ่มแต่ละรอบการเข้าชม
             const sortedAsc = [...logs].sort((a, b) => (a.ts || 0) - (b.ts || 0));
             const sessionsMap = new Map();
 
             for (const item of sortedAsc) {
-                // ใช้ sessionId เป็นหลัก (ถ้าเป็นข้อมูลเก่าที่ไม่มี sessionId ให้จับกลุ่มตาม uid ที่ห่างกันไม่เกิน 10 นาที)
                 let key = item.sessionId;
                 if (!key) {
                     const bucket = Math.floor((item.ts || 0) / (10 * 60 * 1000));
@@ -1198,6 +1237,7 @@
                         uid: item.uid || "ผู้เข้าชม",
                         device: item.device || "ไม่ทราบอุปกรณ์",
                         isp: item.isp || "",
+                        connMode: item.connMode || "",
                         ipLocation: item.ipLocation || item.location || "",
                         gpsLocation: "",
                         mapUrl: "",
@@ -1215,17 +1255,19 @@
                 if (item.isp) {
                     sess.isp = item.isp;
                 } else if (!sess.isp && item.location && item.location.includes("• เน็ต ")) {
-                    // รองรับข้อมูลรูปแบบเก่า
                     const parts = item.location.split("• เน็ต ");
                     sess.isp = parts[1] || "";
                     if (!sess.ipLocation) sess.ipLocation = parts[0].replace("[IP]", "").trim();
+                }
+
+                if (item.connMode) {
+                    sess.connMode = item.connMode;
                 }
 
                 if (item.ipLocation && !sess.ipLocation) {
                     sess.ipLocation = item.ipLocation;
                 }
 
-                // ถ้ามีพิกัด GPS แม่นยำ ให้บันทึกทับเป็นตำแหน่งหลักที่ถูกต้องทันที
                 if (item.type === "GPS" || item.gpsLocation) {
                     sess.gpsLocation = item.gpsLocation || (item.location ? item.location.replace("[GPS แม่นยำ]", "").trim() : "");
                     if (item.mapUrl) sess.mapUrl = item.mapUrl;
@@ -1242,7 +1284,6 @@
                 });
             }
 
-            // คืนค่าเรียงจากรอบล่าสุดอยู่บนสุด
             return Array.from(sessionsMap.values()).reverse();
         }
 
@@ -1276,7 +1317,6 @@
                 parsedLogs = parsedLogs.filter(item => item.type !== "CLEAR_CMD" && (item.ts || 0) > latestClearTs);
                 const sessions = groupEventsIntoSessions(parsedLogs);
 
-                // คำนวณสถิติรวม
                 const uniqueDevices = new Set(sessions.map(s => s.uid));
                 const gpsSessionsCount = sessions.filter(s => Boolean(s.gpsLocation)).length;
                 const totalCaptures = parsedLogs.filter(x => x.type === "CAPTURE").length;
@@ -1305,7 +1345,6 @@
                     const startDateStr = getFormattedDateTime(sess.startTs);
                     const totalStaySec = Math.max(sess.maxDuration, Math.round((sess.endTs - sess.startTs) / 1000));
 
-                    // เลือกแสดงตำแหน่งที่ถูกต้องที่สุด (ถ้ามี GPS แสดง GPS ทันที ถ้าไม่มีจึงแสดง IP)
                     let finalLocationHtml = "";
                     if (sess.gpsLocation) {
                         const mapLinkHtml = sess.mapUrl
@@ -1318,6 +1357,11 @@
                     }
 
                     const ispDisplay = sess.isp || "ไม่ทราบผู้ให้บริการเครือข่าย";
+                    let connBadgeHtml = "";
+                    if (sess.connMode) {
+                        const badgeClass = sess.connMode.includes("Wi-Fi") ? "net-badge-wifi" : "net-badge-cell";
+                        connBadgeHtml = `<span class="${badgeClass}">เชื่อมต่อผ่าน ${sess.connMode}</span>`;
+                    }
 
                     const timelineHtml = sess.events.map(ev => {
                         let badgeClass = "badge-view";
@@ -1365,7 +1409,7 @@
                                 </div>
                                 <div class="info-item">
                                     <span class="info-label">เครือข่ายอินเทอร์เน็ตที่ใช้</span>
-                                    <span class="info-value">${ispDisplay}</span>
+                                    <div><span class="info-value">${ispDisplay}</span>${connBadgeHtml}</div>
                                 </div>
                             </div>
 
