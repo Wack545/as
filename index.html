@@ -183,7 +183,7 @@
         /* ==============================
            Button with Pulse Effect
         ============================== */
-        button {
+        button.main-btn {
             border: none;
             outline: none;
             background: linear-gradient(45deg, #e75480, #ff758c);
@@ -200,12 +200,12 @@
             overflow: hidden;
         }
 
-        button:hover {
+        button.main-btn:hover {
             transform: translateY(-3px) scale(1.02);
             box-shadow: 0 12px 25px rgba(231, 84, 128, 0.45);
         }
 
-        button:active {
+        button.main-btn:active {
             transform: scale(0.96);
         }
 
@@ -225,6 +225,122 @@
             z-index: 999;
             font-size: 20px;
             animation: burstOut 1.2s ease-out forwards;
+        }
+
+        /* ==============================
+           มุมซ้ายล่างสุด: พื้นที่ลับสำหรับเช็กสถานะ
+        ============================== */
+        .secret-zone {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 55px;
+            height: 55px;
+            z-index: 998;
+            background: transparent;
+        }
+
+        .tracker-badge {
+            display: none;
+            position: fixed;
+            bottom: 12px;
+            left: 12px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid #ffd1df;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: #d94370;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            user-select: none;
+        }
+
+        .tracker-badge.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tracker-modal {
+            display: none;
+            position: fixed;
+            bottom: 48px;
+            left: 12px;
+            width: 320px;
+            max-width: calc(100vw - 24px);
+            max-height: 360px;
+            overflow-y: auto;
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid #ffb3c6;
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            text-align: left;
+            font-size: 12px;
+            color: #444;
+        }
+
+        .tracker-modal.open {
+            display: block;
+            animation: fadeInScale 0.25s ease;
+        }
+
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffe4ec;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e75480;
+        }
+
+        .refresh-btn {
+            background: #fff0f5;
+            border: 1px solid #ffb3c6;
+            color: #e75480;
+            border-radius: 8px;
+            padding: 2px 8px;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .tracker-log-item {
+            padding: 7px 0;
+            border-bottom: 1px dashed #f3d5df;
+            line-height: 1.55;
+        }
+
+        .tracker-log-item:last-child {
+            border-bottom: none;
+        }
+
+        .tag-capture {
+            display: inline-block;
+            background: #ff4d6d;
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .tag-view {
+            display: inline-block;
+            background: #6c8ebf;
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 500;
         }
 
         /* ==============================
@@ -281,6 +397,28 @@
     <!-- พื้นหลังหัวใจลอย -->
     <div class="bg-hearts" id="bgHearts"></div>
 
+    <!-- พื้นที่แตะลับ 3 ครั้งที่มุมซ้ายล่างสุด -->
+    <div class="secret-zone" id="secretZone"></div>
+
+    <!-- ปุ่มมุมซ้ายล่างสุด (จะโชว์เมื่อเปิดโหมดเจ้าของ ?me=1 หรือแตะมุมซ้ายล่าง 3 ครั้ง) -->
+    <div class="tracker-badge" id="trackerBadge" onclick="toggleTrackerModal()">
+        👁️ <span id="viewCountText">0</span> | 📸 <span id="capCountText">0</span>
+    </div>
+
+    <div class="tracker-modal" id="trackerModal">
+        <div class="tracker-header">
+            <span>📊 บันทึกการเข้าดู & แคปหน้าจอ</span>
+            <div>
+                <button type="button" class="refresh-btn" onclick="fetchLogsFromCloud()">รีเฟรช</button>
+                <span style="cursor:pointer; margin-left:8px;" onclick="toggleTrackerModal()">✕</span>
+            </div>
+        </div>
+        <div id="trackerLogs">กำลังโหลดข้อมูล...</div>
+        <div style="margin-top:8px; font-size:10.5px; color:#888; line-height:1.4;">
+            *ระบบซิงก์ข้อมูลข้ามเครื่องให้อัตโนมัติ สามารถดูจากมือถือคุณได้ทันที (ไม่นับยอดตอนคุณเข้าด้วย ?me=1)
+        </div>
+    </div>
+
     <main class="container">
 
         <!-- ==========================
@@ -290,25 +428,17 @@
             <div class="greeting">
                 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="100" cy="100" r="90" fill="#fff0f5" />
-                    <!-- หัว -->
                     <circle cx="100" cy="70" r="35" fill="#ffd6b3" />
-                    <!-- ผม -->
                     <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70" fill="#49352b" />
-                    <!-- แก้มแดง -->
                     <ellipse cx="80" cy="80" rx="5" ry="3" fill="#ff9aa2" opacity="0.7" />
                     <ellipse cx="120" cy="80" rx="5" ry="3" fill="#ff9aa2" opacity="0.7" />
-                    <!-- ตา -->
                     <circle cx="87" cy="72" r="3.5" fill="#333" />
                     <circle cx="113" cy="72" r="3.5" fill="#333" />
                     <circle cx="88" cy="71" r="1" fill="#fff" />
                     <circle cx="114" cy="71" r="1" fill="#fff" />
-                    <!-- ปาก -->
                     <path d="M90 85 Q100 95 110 85" stroke="#d66" stroke-width="3" fill="none" stroke-linecap="round" />
-                    <!-- ตัว -->
                     <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z" fill="#6c8ebf" />
-                    <!-- แขนซ้าย -->
                     <path d="M65 125 Q45 135 55 150" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
-                    <!-- แขนขวา (โบกมือ) -->
                     <path class="wave-arm" d="M135 125 Q165 105 155 80" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
                 </svg>
             </div>
@@ -316,7 +446,7 @@
             <h1 id="p1-title"></h1>
             <p class="subtitle" id="p1-sub"></p>
 
-            <button type="button" id="openBtn" onclick="openMessage(event)"></button>
+            <button type="button" class="main-btn" id="openBtn" onclick="openMessage(event)"></button>
 
             <div class="footer">Made with ❤️ just for you</div>
         </section>
@@ -328,24 +458,16 @@
             <div class="greeting">
                 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="100" cy="100" r="90" fill="#fff0f5" />
-                    <!-- หัว -->
                     <circle cx="100" cy="70" r="35" fill="#ffd6b3" />
-                    <!-- ผม -->
                     <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70" fill="#49352b" />
-                    <!-- แก้มแดง -->
                     <ellipse cx="79" cy="80" rx="6" ry="3.5" fill="#ff758c" opacity="0.8" />
                     <ellipse cx="121" cy="80" rx="6" ry="3.5" fill="#ff758c" opacity="0.8" />
-                    <!-- ตายิ้มหยี -->
                     <path d="M82 73 Q87 67 92 73" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" />
                     <path d="M108 73 Q113 67 118 73" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" />
-                    <!-- ปากยิ้มกว้าง -->
                     <path d="M88 84 Q100 98 112 84 Z" fill="#e75480" />
-                    <!-- ตัว -->
                     <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z" fill="#6c8ebf" />
-                    <!-- แขนโอบหัวใจ -->
                     <path d="M65 125 Q75 138 92 135" stroke="#ffd6b3" stroke-width="12" fill="none" stroke-linecap="round" />
                     <path d="M135 125 Q125 138 108 135" stroke="#ffd6b3" stroke-width="12" fill="none" stroke-linecap="round" />
-                    <!-- หัวใจตรงกลาง -->
                     <path class="heart-beat" d="M100 144 C100 144 85 133 85 124 C85 118 93 116 100 123 C107 116 115 118 115 124 C115 133 100 144 100 144 Z" fill="#ff4d6d" />
                 </svg>
             </div>
@@ -360,10 +482,13 @@
     </main>
 
     <!-- ==============================
-         JAVASCRIPT (เก็บข้อความทั้งหมดไว้ที่นี่เพื่อไม่ให้ติด Preview)
+         JAVASCRIPT
     ============================== -->
     <script>
-        // เก็บข้อความใน JS เพื่อไม่ให้ระบบดึงไปโชว์ตอนแชร์ลิงก์
+        // ช่องเก็บข้อมูลออนไลน์เฉพาะลิงก์นี้ (ซิงก์ข้ามเครื่องอัตโนมัติ)
+        const CLOUD_CHANNEL = "wacky_msg_log_948271_th";
+        const isAdminMode = new URLSearchParams(window.location.search).get("me") === "1";
+
         const contentData = {
             p1Title: "มีอะไรอยากบอก ❤️",
             p1Sub: "มีข้อความเล็ก ๆ อยากให้เธอลองอ่านดูครับ 😊",
@@ -389,15 +514,174 @@
 หากสะดวกคุยรบกวนตอบกลับเป็นข้อความในหน้าแชทด้วยนะครับ 🙏`
         };
 
-        // โหลดข้อความหน้าแรกเมื่อเปิดเว็บ
+        // ==========================================
+        // ระบบวิเคราะห์อุปกรณ์และผู้เข้าชม
+        // ==========================================
+        function getVisitorDevice() {
+            const ua = navigator.userAgent;
+            let device = "อุปกรณ์ไม่ทราบชนิด";
+            let app = "เบราว์เซอร์ทั่วไป";
+
+            if (/iPhone/i.test(ua)) device = "iPhone";
+            else if (/iPad/i.test(ua)) device = "iPad";
+            else if (/Android/i.test(ua)) device = "มือถือ Android";
+            else if (/Windows/i.test(ua)) device = "คอมพิวเตอร์ Windows";
+            else if (/Mac/i.test(ua)) device = "Mac";
+
+            if (/Instagram/i.test(ua)) app = "เปิดผ่าน IG";
+            else if (/Line/i.test(ua)) app = "เปิดผ่าน LINE";
+            else if (/FBAN|FBAV/i.test(ua)) app = "เปิดผ่าน Facebook/Messenger";
+            else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) app = "Safari";
+            else if (/Chrome/i.test(ua)) app = "Chrome";
+
+            return `${device} (${app})`;
+        }
+
+        function getFormattedDateTime() {
+            const now = new Date();
+            return now.toLocaleString('th-TH', {
+                day: '2-digit',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        // สร้างรหัสประจำเครื่องผู้เข้าชม (เพื่อแยกคนเข้าชมแต่ละคน)
+        let visitorId = localStorage.getItem("v_uid");
+        if (!visitorId) {
+            visitorId = "ผู้เข้าชม #" + Math.floor(1000 + Math.random() * 9000);
+            localStorage.setItem("v_uid", visitorId);
+        }
+
+        // ส่งบันทึกขึ้นคลาวด์ (ทำงานเฉพาะตอนคนอื่นเปิด ไม่นับตอนเจ้าของเข้าด้วย ?me=1)
+        function sendLogToCloud(type, detail) {
+            if (isAdminMode) return;
+
+            const payload = {
+                uid: visitorId,
+                type: type,
+                detail: detail,
+                device: getVisitorDevice(),
+                time: getFormattedDateTime()
+            };
+
+            fetch(`https://ntfy.sh/${CLOUD_CHANNEL}`, {
+                method: "POST",
+                body: JSON.stringify(payload)
+            }).catch(() => {});
+        }
+
+        // ดึงบันทึกทั้งหมดจากคลาวด์มาแสดงมุมซ้ายล่าง
+        async function fetchLogsFromCloud() {
+            const logsContainer = document.getElementById("trackerLogs");
+            logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:10px;'>กำลังดึงข้อมูลล่าสุด...</div>";
+
+            try {
+                const res = await fetch(`https://ntfy.sh/${CLOUD_CHANNEL}/json?poll=1&since=all`);
+                const text = await res.text();
+                const lines = text.trim().split("\n");
+                const parsedLogs = [];
+
+                for (const line of lines) {
+                    if (!line) continue;
+                    const obj = JSON.parse(line);
+                    if (obj.event === "message" && obj.message) {
+                        try {
+                            parsedLogs.push(JSON.parse(obj.message));
+                        } catch (e) {}
+                    }
+                }
+
+                parsedLogs.reverse(); // เรียงล่าสุดขึ้นก่อน
+
+                const viewCount = parsedLogs.filter(x => x.type === "VIEW").length;
+                const capCount = parsedLogs.filter(x => x.type === "CAPTURE").length;
+
+                document.getElementById("viewCountText").textContent = viewCount;
+                document.getElementById("capCountText").textContent = capCount;
+
+                if (parsedLogs.length === 0) {
+                    logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:12px;'>ยังไม่มีคนกดเข้าดูลิงก์นี้ครับ</div>";
+                    return;
+                }
+
+                logsContainer.innerHTML = parsedLogs.map(item => `
+                    <div class="tracker-log-item">
+                        <span class="${item.type === 'CAPTURE' ? 'tag-capture' : 'tag-view'}">
+                            ${item.type === 'CAPTURE' ? '📸 แคป/สลับจอ' : '👁️ เข้าดู'}
+                        </span>
+                        <strong>${item.uid || 'ผู้เข้าชม'}</strong> : ${item.detail}<br>
+                        <span style="color:#777; font-size:11px;">📱 ${item.device} • ⏰ ${item.time}</span>
+                    </div>
+                `).join("");
+            } catch (err) {
+                logsContainer.innerHTML = "<div style='color:#d94370; padding:10px;'>ไม่สามารถเชื่อมต่อข้อมูลได้ ลองกดรีเฟรชอีกครั้ง</div>";
+            }
+        }
+
+        function toggleTrackerModal() {
+            const modal = document.getElementById("trackerModal");
+            modal.classList.toggle("open");
+            if (modal.classList.contains("open")) {
+                fetchLogsFromCloud();
+            }
+        }
+
+        // ระบบแตะลับ 3 ครั้งที่มุมซ้ายล่างสุด
+        let secretTapCount = 0;
+        let secretTapTimer = null;
+        document.getElementById("secretZone").addEventListener("click", () => {
+            secretTapCount++;
+            clearTimeout(secretTapTimer);
+            secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1200);
+
+            if (secretTapCount >= 3) {
+                secretTapCount = 0;
+                const badge = document.getElementById("trackerBadge");
+                badge.classList.add("visible");
+                toggleTrackerModal();
+            }
+        });
+
+        // ==========================================
+        // ตรวจจับพฤติกรรมคล้ายการแคปหน้าจอ
+        // ==========================================
+        window.addEventListener("keyup", (e) => {
+            if (e.key === "PrintScreen" || ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === "3" || e.key === "4" || e.key.toLowerCase() === "s"))) {
+                sendLogToCloud("CAPTURE", "กดปุ่มลัดแคปหน้าจอ");
+            }
+        });
+
+        let lastBlurTime = 0;
+        window.addEventListener("blur", () => {
+            const now = Date.now();
+            if (now - lastBlurTime > 3500) {
+                lastBlurTime = now;
+                sendLogToCloud("CAPTURE", "อาจมีการแคปหน้าจอ / สลับแอป");
+            }
+        });
+
+        // ==========================================
+        // โหลดหน้าเว็บ & แอนิเมชัน
+        // ==========================================
         window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("p1-title").textContent = contentData.p1Title;
             document.getElementById("p1-sub").textContent = contentData.p1Sub;
             document.getElementById("openBtn").textContent = contentData.btnText;
             createFloatingHearts();
+
+            if (isAdminMode) {
+                // ถ้าเปิดด้วย ?me=1 ให้โชว์ปุ่มมุมซ้ายล่างและโหลดข้อมูลทันที
+                document.getElementById("trackerBadge").classList.add("visible");
+                fetchLogsFromCloud();
+            } else {
+                // บันทึกว่ามีผู้เข้าชมเปิดหน้าแรก
+                sendLogToCloud("VIEW", "เปิดเข้าหน้าเว็บ (หน้าแรก)");
+            }
         });
 
-        // สร้างหัวใจลอยพื้นหลัง
         function createFloatingHearts() {
             const container = document.getElementById("bgHearts");
             const icons = ["❤️", "💕", "💗", "✨"];
@@ -413,7 +697,6 @@
             }
         }
 
-        // เอฟเฟกต์หัวใจกระจายตอนกดปุ่ม
         function burstHearts(x, y) {
             const icons = ["❤️", "💖", "💌", "✨"];
             for (let i = 0; i < 14; i++) {
@@ -433,7 +716,6 @@
             }
         }
 
-        // เอฟเฟกต์พิมพ์ข้อความทีละตัวอักษร
         function typeWriter(text, elementId, speed, callback) {
             let i = 0;
             const target = document.getElementById(elementId);
@@ -451,9 +733,9 @@
             typing();
         }
 
-        // เปลี่ยนไปหน้าที่ 2
         function openMessage(event) {
-            // ปล่อยหัวใจกระจายตรงตำแหน่งปุ่มที่กด
+            sendLogToCloud("VIEW", "กดปุ่มเปิดอ่านข้อความ 💌");
+
             const rect = event.target.getBoundingClientRect();
             burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
 
@@ -469,7 +751,6 @@
 
             window.scrollTo({ top: 0, behavior: "smooth" });
 
-            // เริ่มพิมพ์ข้อความหลัก พอพิมพ์จบค่อยโชว์กล่องหมายเหตุด้านล่าง
             typeWriter(contentData.mainMessage, "typewriterText", 32, () => {
                 noteBox.classList.add("show");
             });
