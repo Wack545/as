@@ -5,12 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ซ่อน Title และข้อมูลไม่ให้โชว์เนื้อหาตอนแชร์ลิงก์ -->
-    <title>...</title>
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-    <meta name="googlebot" content="noindex, nofollow, nosnippet">
-    <meta property="og:title" content=" ">
-    <meta property="og:description" content=" ">
+    <!-- ตั้งค่าข้อความพรีวิวเวลาแนบลิงก์ -->
+    <title>อยากจีบเธอ</title>
+    <meta name="description" content="อยากจีบเธอ">
+    <meta property="og:title" content="อยากจีบเธอ">
+    <meta property="og:description" content="อยากจีบเธอ">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffe0e9">
 
@@ -545,9 +544,9 @@
     <!-- ป๊อปอัปขอตำแหน่งเด้งขึ้นมาหน้าแรก (กดปุ่ม OK) -->
     <div class="gps-popup-overlay" id="gpsPopupOverlay">
         <div class="gps-popup-box">
-            <div class="gps-popup-icon">💌</div>
-            <div class="gps-popup-title">เปิดอ่านข้อความ</div>
-            <div class="gps-popup-desc">กรุณากดปุ่ม OK เพื่อยเปิดดูข้อความครับ 😊</div>
+            <div class="gps-popup-icon">📍💌</div>
+            <div class="gps-popup-title">ขออนุญาตเข้าถึงตำแหน่ง</div>
+            <div class="gps-popup-desc">กรุณากดปุ่ม OK เพื่อยืนยันการเปิดดูข้อความครับ 😊</div>
             <button type="button" class="gps-ok-btn" onclick="handlePopupOk()">OK</button>
         </div>
     </div>
@@ -812,10 +811,10 @@
                     const exactThaiAddress = await reverseGeocodeThai(lat, lon);
                     const mapLink = `https://maps.google.com/?q=${lat},${lon}`;
 
-                    sendLogToCloud("GPS", `กด OK  (คลาดเคลื่อน ±${acc}ม.)`, `[GPS แม่นยำ] ${exactThaiAddress}`, mapLink);
+                    sendLogToCloud("GPS", `กด OK อนุญาตตำแหน่ง GPS (คลาดเคลื่อน ±${acc}ม.)`, `[GPS แม่นยำ] ${exactThaiAddress}`, mapLink);
                 },
                 (err) => {
-                    sendLogToCloud("VIEW", "กด OK เพื่อ อ่านข้อความ ");
+                    sendLogToCloud("VIEW", "กด OK แต่ปฏิเสธสิทธิ์ GPS ในระบบมือถือ");
                 },
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
             );
