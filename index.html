@@ -16,7 +16,7 @@
     <!-- ฟอนต์ภาษาไทยอ่านง่าย สบายตา -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         /* ==============================
@@ -43,6 +43,14 @@
             position: relative;
         }
 
+        /* โหมด Admin (?me=1) พื้นหลังโทนทางการเต็มจอ */
+        body.admin-active {
+            background: #f4f6f9;
+            animation: none;
+            display: block;
+            padding: 0;
+        }
+
         /* ==============================
            Floating Background Hearts
         ============================== */
@@ -66,7 +74,7 @@
         }
 
         /* ==============================
-           Main Container (Glassmorphism)
+           Main Container (หน้าจดหมาย)
         ============================== */
         .container {
             position: relative;
@@ -83,9 +91,6 @@
             transition: transform 0.3s ease;
         }
 
-        /* ==============================
-           Typography
-        ============================== */
         h1 {
             color: #e75480;
             font-size: 24px;
@@ -101,9 +106,6 @@
             line-height: 1.7;
         }
 
-        /* ==============================
-           Character Animation
-        ============================== */
         .greeting {
             width: 170px;
             max-width: 100%;
@@ -128,9 +130,6 @@
             animation: heartBeat 1.2s infinite ease-in-out;
         }
 
-        /* ==============================
-           Message & Note Box
-        ============================== */
         .message {
             color: #444;
             font-size: 15.5px;
@@ -167,9 +166,6 @@
             margin-bottom: 4px;
         }
 
-        /* ==============================
-           Page System
-        ============================== */
         .page {
             display: none;
         }
@@ -179,9 +175,6 @@
             animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* ==============================
-           Main Button
-        ============================== */
         button.main-btn {
             border: none;
             outline: none;
@@ -207,7 +200,7 @@
         }
 
         /* ==============================
-           ป๊อปอัปขออนุญาตตำแหน่งหน้าแรก (กดปุ่ม OK)
+           ป๊อปอัปขออนุญาตตำแหน่งหน้าแรก
         ============================== */
         .gps-popup-overlay {
             display: none;
@@ -277,9 +270,6 @@
             transform: scale(0.97);
         }
 
-        /* ==============================
-           Footer & Confetti
-        ============================== */
         .footer {
             margin-top: 25px;
             color: #aaa;
@@ -296,7 +286,7 @@
         }
 
         /* ==============================
-           มุมซ้ายล่างสุด: พื้นที่ลับสำหรับเช็กสถานะ
+           พื้นที่ลับมุมซ้ายล่าง (สำหรับโหมดปกติ)
         ============================== */
         .secret-zone {
             position: fixed;
@@ -308,178 +298,287 @@
             background: transparent;
         }
 
-        .tracker-badge {
+        /* ==============================
+           ADMIN DASHBOARD เต็มจอแบบทางการ (?me=1)
+        ============================== */
+        .admin-dashboard {
             display: none;
-            position: fixed;
-            bottom: 12px;
-            left: 12px;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(8px);
-            border: 1px solid #ffd1df;
-            border-radius: 20px;
-            padding: 5px 12px;
-            font-size: 12px;
-            color: #d94370;
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-            user-select: none;
+            min-height: 100vh;
+            background: #f4f6f9;
+            color: #1e293b;
         }
 
-        .tracker-badge.visible {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .tracker-modal {
-            display: none;
-            position: fixed;
-            bottom: 48px;
-            left: 12px;
-            width: 360px;
-            max-width: calc(100vw - 24px);
-            max-height: 460px;
-            overflow-y: auto;
-            z-index: 1001;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(12px);
-            border: 1.5px solid #ffb3c6;
-            border-radius: 18px;
-            padding: 15px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-            text-align: left;
-            font-size: 12px;
-            color: #444;
-        }
-
-        .tracker-modal.open {
+        .admin-dashboard.active {
             display: block;
-            animation: fadeInScale 0.25s ease;
         }
 
-        .tracker-header {
+        .admin-topbar {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 16px 24px;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #ffe4ec;
-            padding-bottom: 8px;
-            margin-bottom: 8px;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-title-group h2 {
+            font-size: 18px;
             font-weight: 600;
-            color: #e75480;
-            gap: 6px;
+            letter-spacing: 0.2px;
         }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .action-btn {
-            background: #fff0f5;
-            border: 1px solid #ffb3c6;
-            color: #e75480;
-            border-radius: 8px;
-            padding: 2px 7px;
-            font-size: 11px;
-            cursor: pointer;
-            font-family: 'Prompt', sans-serif;
-            transition: 0.2s;
-        }
-
-        .action-btn:hover {
-            background: #ffe0ea;
-        }
-
-        .action-btn.danger {
-            background: #fff5f5;
-            border-color: #ffa8a8;
-            color: #e03131;
-        }
-
-        .action-btn.danger:hover {
-            background: #ffe3e3;
-        }
-
-        .tracker-log-item {
-            padding: 8px 0;
-            border-bottom: 1px dashed #f3d5df;
-            line-height: 1.6;
-        }
-
-        .tracker-log-item:last-child {
-            border-bottom: none;
-        }
-
-        .log-meta {
-            color: #555;
-            font-size: 11px;
+        .admin-title-group p {
+            font-size: 12px;
+            color: #94a3b8;
             margin-top: 2px;
         }
 
-        .tag-capture {
-            display: inline-block;
-            background: #ff4d6d;
-            color: #fff;
-            font-size: 10px;
-            padding: 1px 6px;
-            border-radius: 6px;
+        .admin-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-official {
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f8fafc;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-official:hover {
+            background: #334155;
+        }
+
+        .btn-official.primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-official.primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-official.danger {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
+
+        .btn-official.danger:hover {
+            background: #b91c1c;
+        }
+
+        .admin-body {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+        }
+
+        /* การ์ดสรุปตัวเลข 4 ช่อง */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 720px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat-label {
+            font-size: 12.5px;
+            color: #64748b;
             font-weight: 500;
         }
 
-        .tag-share {
-            display: inline-block;
-            background: #f59f00;
-            color: #fff;
-            font-size: 10px;
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-weight: 500;
+        .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 4px;
         }
 
-        .tag-gps {
-            display: inline-block;
-            background: #2b8a3e;
-            color: #fff;
-            font-size: 10px;
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-weight: 500;
-        }
+        .stat-value.blue { color: #2563eb; }
+        .stat-value.green { color: #16a34a; }
+        .stat-value.red { color: #dc2626; }
+        .stat-value.amber { color: #d97706; }
 
-        .tag-view {
-            display: inline-block;
-            background: #6c8ebf;
-            color: #fff;
-            font-size: 10px;
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-weight: 500;
-        }
-
-        .clear-box {
+        /* กล่องยืนยันรหัสผ่านล้างประวัติ */
+        .admin-clear-panel {
             display: none;
-            background: #fff5f7;
-            border: 1px solid #ffc9d6;
-            border-radius: 10px;
-            padding: 8px;
-            margin-bottom: 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
         }
 
-        .clear-box.show {
-            display: block;
+        .admin-clear-panel.show {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
         }
 
-        .clear-box input {
-            width: 120px;
-            padding: 4px 8px;
-            border: 1px solid #ffb3c6;
-            border-radius: 6px;
+        .admin-clear-panel input {
+            padding: 7px 12px;
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13px;
+            outline: none;
+            width: 160px;
+        }
+
+        /* แถบแจ้งเตือนเปิดหลายเครื่อง */
+        .multi-device-alert {
+            display: none;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        /* กล่องรายการบันทึก */
+        .log-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .log-panel-header {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .log-panel-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
             font-family: 'Prompt', sans-serif;
             font-size: 12px;
-            outline: none;
+            padding: 5px 11px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-tab.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+
+        .log-row {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: background 0.15s;
+        }
+
+        .log-row:hover {
+            background: #f8fafc;
+        }
+
+        .log-row:last-child {
+            border-bottom: none;
+        }
+
+        .log-row-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 6px;
+        }
+
+        .badge-view { background: #dbeafe; color: #1d4ed8; }
+        .badge-gps { background: #dcfce7; color: #15803d; }
+        .badge-capture { background: #fee2e2; color: #b91c1c; }
+        .badge-share { background: #fef3c7; color: #b45309; }
+
+        .log-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 6px 16px;
+            font-size: 12.5px;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .log-details-grid span strong {
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .map-btn-link {
+            display: inline-block;
+            margin-left: 6px;
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .map-btn-link:hover {
+            text-decoration: underline;
         }
 
         /* ==============================
@@ -527,123 +626,153 @@
             0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
             100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
         }
-
-        @media (max-width: 380px) {
-            .container { padding: 28px 18px; }
-            h1 { font-size: 21px; }
-            .message { font-size: 14.5px; }
-        }
     </style>
 </head>
 
 <body>
 
-    <!-- พื้นหลังหัวใจลอย -->
-    <div class="bg-hearts" id="bgHearts"></div>
+    <!-- ==========================================
+         ส่วนที่ 1: หน้า Admin Dashboard เต็มจอ (?me=1)
+    =========================================== -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <header class="admin-topbar">
+            <div class="admin-title-group">
+                <h2>ระบบบันทึกการเข้าดูและตรวจสอบอุปกรณ์ผู้เข้าชม</h2>
+                <p>แสดงข้อมูลแบบเรียลไทม์ • อัปเดตล่าสุด: <span id="lastUpdatedTime">-</span></p>
+            </div>
+            <div class="admin-controls">
+                <button type="button" class="btn-official primary" onclick="fetchLogsFromCloud()">รีเฟรชข้อมูล</button>
+                <button type="button" class="btn-official danger" onclick="toggleClearBox()">ล้างประวัติทั้งหมด</button>
+            </div>
+        </header>
 
-    <!-- ป๊อปอัปขอตำแหน่งเด้งขึ้นมาหน้าแรก (กดปุ่ม OK) -->
-    <div class="gps-popup-overlay" id="gpsPopupOverlay">
-        <div class="gps-popup-box">
-            <div class="gps-popup-icon">📍💌</div>
-            <div class="gps-popup-title">ขออนุญาตเข้าถึงตำแหน่ง</div>
-            <div class="gps-popup-desc">กรุณากดปุ่ม OK เพื่อยืนยันการเปิดดูข้อความครับ 😊</div>
-            <button type="button" class="gps-ok-btn" onclick="handlePopupOk()">OK</button>
+        <div class="admin-body">
+            <!-- กล่องยืนยันรหัสผ่านก่อนล้างข้อมูล -->
+            <div class="admin-clear-panel" id="clearBox">
+                <div style="font-size:13px; color:#991b1b; font-weight:500;">
+                    ยืนยันการล้างข้อมูลประวัติทั้งหมด (กรุณากรอกรหัสผ่านผู้ดูแลระบบ)
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <input type="password" id="clearPassInput" placeholder="รหัสผ่าน..." inputmode="numeric">
+                    <button type="button" class="btn-official danger" onclick="confirmClearLogs()">ยืนยันลบข้อมูล</button>
+                    <button type="button" class="btn-official" onclick="toggleClearBox()">ยกเลิก</button>
+                    <span id="clearStatusMsg" style="font-size:12px; color:#dc2626; font-weight:500;"></span>
+                </div>
+            </div>
+
+            <!-- แจ้งเตือนหากเปิดจากหลายเครื่อง -->
+            <div class="multi-device-alert" id="multiDeviceAlert"></div>
+
+            <!-- การ์ดสรุปสถิติ -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">การเข้าชมทั้งหมด</div>
+                    <div class="stat-value blue" id="statTotalViews">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">พิกัด GPS แม่นยำ</div>
+                    <div class="stat-value green" id="statGpsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">แคปหน้าจอ / สลับแอป</div>
+                    <div class="stat-value red" id="statCapCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">จำนวนเครื่องที่เปิด</div>
+                    <div class="stat-value amber" id="statUniqueDevices">0</div>
+                </div>
+            </div>
+
+            <!-- ตารางรายการบันทึก -->
+            <div class="log-panel">
+                <div class="log-panel-header">
+                    <h3>ประวัติเหตุการณ์ล่าสุด</h3>
+                    <div class="filter-tabs">
+                        <button type="button" class="filter-tab active" onclick="setLogFilter('ALL', this)">ทั้งหมด</button>
+                        <button type="button" class="filter-tab" onclick="setLogFilter('GPS', this)">เฉพาะ GPS แม่นยำ</button>
+                        <button type="button" class="filter-tab" onclick="setLogFilter('CAPTURE', this)">เฉพาะแคปหน้าจอ</button>
+                        <button type="button" class="filter-tab" onclick="setLogFilter('VIEW', this)">เฉพาะการเข้าดู</button>
+                    </div>
+                </div>
+                <div id="trackerLogs">
+                    <div style="padding:30px; text-align:center; color:#64748b;">กำลังโหลดข้อมูลจากระบบ...</div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- พื้นที่แตะลับ 3 ครั้งที่มุมซ้ายล่างสุด -->
-    <div class="secret-zone" id="secretZone"></div>
+    <!-- ==========================================
+         ส่วนที่ 2: หน้าจดหมายสำหรับผู้รับ (ซ่อนทันทีเมื่อมี ?me=1)
+    =========================================== -->
+    <div id="letterWrapper">
+        <div class="bg-hearts" id="bgHearts"></div>
 
-    <!-- ปุ่มมุมซ้ายล่างสุด -->
-    <div class="tracker-badge" id="trackerBadge" onclick="toggleTrackerModal()">
-        👁️ <span id="viewCountText">0</span> | 📍 <span id="gpsCountText">0</span> | 📸 <span id="capCountText">0</span>
-    </div>
-
-    <div class="tracker-modal" id="trackerModal">
-        <div class="tracker-header">
-            <span>📊 บันทึกการเข้าดูเว็บ</span>
-            <div class="header-actions">
-                <button type="button" class="action-btn" onclick="fetchLogsFromCloud()">รีเฟรช</button>
-                <button type="button" class="action-btn danger" onclick="toggleClearBox()">🗑️ ล้างประวัติ</button>
-                <span style="cursor:pointer; margin-left:4px;" onclick="toggleTrackerModal()">✕</span>
+        <!-- ป๊อปอัปขอตำแหน่งเด้งขึ้นมาหน้าแรก (กดปุ่ม OK) -->
+        <div class="gps-popup-overlay" id="gpsPopupOverlay">
+            <div class="gps-popup-box">
+                <div class="gps-popup-icon">💌</div>
+                <div class="gps-popup-title">เปิดอ่าน</div>
+                <div class="gps-popup-desc">กรุณากดปุ่ม OK เพื่อเปิดดูข้อความครับ 😊</div>
+                <button type="button" class="gps-ok-btn" onclick="handlePopupOk()">OK</button>
             </div>
         </div>
 
-        <!-- กล่องกรอกรหัสผ่านก่อนล้างข้อมูล -->
-        <div class="clear-box" id="clearBox">
-            <div style="margin-bottom:5px; color:#d94370; font-weight:500;">ใส่รหัสผ่านเพื่อล้างข้อมูลทั้งหมด:</div>
-            <div style="display:flex; gap:6px; align-items:center;">
-                <input type="password" id="clearPassInput" placeholder="รหัสผ่าน..." inputmode="numeric">
-                <button type="button" class="action-btn danger" onclick="confirmClearLogs()">ยืนยันลบ</button>
-                <button type="button" class="action-btn" onclick="toggleClearBox()">ยกเลิก</button>
-            </div>
-            <div id="clearStatusMsg" style="font-size:11px; margin-top:4px; color:#e03131;"></div>
-        </div>
+        <!-- พื้นที่แตะลับ 3 ครั้งมุมซ้ายล่าง (สำหรับเข้าหน้า Admin โดยไม่ต้องพิมพ์ ?me=1) -->
+        <div class="secret-zone" id="secretZone"></div>
 
-        <div id="trackerLogs">กำลังโหลดข้อมูล...</div>
+        <main class="container">
+            <!-- PAGE 1 -->
+            <section id="page1" class="page active">
+                <div class="greeting">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="90" fill="#fff0f5" />
+                        <circle cx="100" cy="70" r="35" fill="#ffd6b3" />
+                        <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70" fill="#49352b" />
+                        <ellipse cx="80" cy="80" rx="5" ry="3" fill="#ff9aa2" opacity="0.7" />
+                        <ellipse cx="120" cy="80" rx="5" ry="3" fill="#ff9aa2" opacity="0.7" />
+                        <circle cx="87" cy="72" r="3.5" fill="#333" />
+                        <circle cx="113" cy="72" r="3.5" fill="#333" />
+                        <circle cx="88" cy="71" r="1" fill="#fff" />
+                        <circle cx="114" cy="71" r="1" fill="#fff" />
+                        <path d="M90 85 Q100 95 110 85" stroke="#d66" stroke-width="3" fill="none" stroke-linecap="round" />
+                        <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z" fill="#6c8ebf" />
+                        <path d="M65 125 Q45 135 55 150" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
+                        <path class="wave-arm" d="M135 125 Q165 105 155 80" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
+                    </svg>
+                </div>
+
+                <h1 id="p1-title"></h1>
+                <p class="subtitle" id="p1-sub"></p>
+                <button type="button" class="main-btn" id="openBtn" onclick="openMessage(event)"></button>
+                <div class="footer">Made with ❤️ just for you</div>
+            </section>
+
+            <!-- PAGE 2 -->
+            <section id="page2" class="page">
+                <div class="greeting">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="90" fill="#fff0f5" />
+                        <circle cx="100" cy="70" r="35" fill="#ffd6b3" />
+                        <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70" fill="#49352b" />
+                        <ellipse cx="79" cy="80" rx="6" ry="3.5" fill="#ff758c" opacity="0.8" />
+                        <ellipse cx="121" cy="80" rx="6" ry="3.5" fill="#ff758c" opacity="0.8" />
+                        <path d="M82 73 Q87 67 92 73" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" />
+                        <path d="M108 73 Q113 67 118 73" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" />
+                        <path d="M88 84 Q100 98 112 84 Z" fill="#e75480" />
+                        <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z" fill="#6c8ebf" />
+                        <path d="M65 125 Q75 138 92 135" stroke="#ffd6b3" stroke-width="12" fill="none" stroke-linecap="round" />
+                        <path d="M135 125 Q125 138 108 135" stroke="#ffd6b3" stroke-width="12" fill="none" stroke-linecap="round" />
+                        <path class="heart-beat" d="M100 144 C100 144 85 133 85 124 C85 118 93 116 100 123 C107 116 115 118 115 124 C115 133 100 144 100 144 Z" fill="#ff4d6d" />
+                    </svg>
+                </div>
+
+                <h1 id="p2-title"></h1>
+                <div class="message" id="typewriterText"></div>
+                <div class="note" id="noteBox"></div>
+                <div class="footer">Made with ❤️ just for you</div>
+            </section>
+        </main>
     </div>
-
-    <main class="container">
-
-        <!-- ==========================
-             PAGE 1 : หน้าแรก
-        =========================== -->
-        <section id="page1" class="page active">
-            <div class="greeting">
-                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="100" cy="100" r="90" fill="#fff0f5" />
-                    <circle cx="100" cy="70" r="35" fill="#ffd6b3" />
-                    <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70" fill="#49352b" />
-                    <ellipse cx="80" cy="80" rx="5" ry="3" fill="#ff9aa2" opacity="0.7" />
-                    <ellipse cx="120" cy="80" rx="5" ry="3" fill="#ff9aa2" opacity="0.7" />
-                    <circle cx="87" cy="72" r="3.5" fill="#333" />
-                    <circle cx="113" cy="72" r="3.5" fill="#333" />
-                    <circle cx="88" cy="71" r="1" fill="#fff" />
-                    <circle cx="114" cy="71" r="1" fill="#fff" />
-                    <path d="M90 85 Q100 95 110 85" stroke="#d66" stroke-width="3" fill="none" stroke-linecap="round" />
-                    <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z" fill="#6c8ebf" />
-                    <path d="M65 125 Q45 135 55 150" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
-                    <path class="wave-arm" d="M135 125 Q165 105 155 80" stroke="#ffd6b3" stroke-width="13" fill="none" stroke-linecap="round" />
-                </svg>
-            </div>
-
-            <h1 id="p1-title"></h1>
-            <p class="subtitle" id="p1-sub"></p>
-
-            <button type="button" class="main-btn" id="openBtn" onclick="openMessage(event)"></button>
-
-            <div class="footer">Made with ❤️ just for you</div>
-        </section>
-
-        <!-- ==========================
-             PAGE 2 : หน้าที่สอง
-        =========================== -->
-        <section id="page2" class="page">
-            <div class="greeting">
-                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="100" cy="100" r="90" fill="#fff0f5" />
-                    <circle cx="100" cy="70" r="35" fill="#ffd6b3" />
-                    <path d="M65 70 Q60 25 100 30 Q140 25 135 70 Q120 45 100 50 Q80 45 65 70" fill="#49352b" />
-                    <ellipse cx="79" cy="80" rx="6" ry="3.5" fill="#ff758c" opacity="0.8" />
-                    <ellipse cx="121" cy="80" rx="6" ry="3.5" fill="#ff758c" opacity="0.8" />
-                    <path d="M82 73 Q87 67 92 73" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" />
-                    <path d="M108 73 Q113 67 118 73" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" />
-                    <path d="M88 84 Q100 98 112 84 Z" fill="#e75480" />
-                    <path d="M60 150 Q65 110 100 110 Q135 110 140 150 Z" fill="#6c8ebf" />
-                    <path d="M65 125 Q75 138 92 135" stroke="#ffd6b3" stroke-width="12" fill="none" stroke-linecap="round" />
-                    <path d="M135 125 Q125 138 108 135" stroke="#ffd6b3" stroke-width="12" fill="none" stroke-linecap="round" />
-                    <path class="heart-beat" d="M100 144 C100 144 85 133 85 124 C85 118 93 116 100 123 C107 116 115 118 115 124 C115 133 100 144 100 144 Z" fill="#ff4d6d" />
-                </svg>
-            </div>
-
-            <h1 id="p2-title"></h1>
-            <div class="message" id="typewriterText"></div>
-            <div class="note" id="noteBox"></div>
-
-            <div class="footer">Made with ❤️ just for you</div>
-        </section>
-
-    </main>
 
     <!-- ==============================
          JAVASCRIPT
@@ -653,6 +782,8 @@
         const CLEAR_PASSWORD = "54321";
         const isAdminMode = new URLSearchParams(window.location.search).get("me") === "1";
         const pageLoadTimestamp = Date.now();
+        let allCachedLogs = [];
+        let currentFilter = "ALL";
 
         const contentData = {
             p1Title: "มีอะไรอยากบอก ❤️",
@@ -680,79 +811,235 @@
         };
 
         // ==========================================
-        // 1. คาดการณ์รุ่นมือถือ / อุปกรณ์
+        // 1. ระบบระบุยี่ห้อและรุ่นมือถืออย่างแม่นยำ (Hardware + Model Code + WebGL GPU)
         // ==========================================
+        function getWebGLGpuInfo() {
+            try {
+                const canvas = document.createElement("canvas");
+                const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+                if (gl) {
+                    const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+                    if (debugInfo) {
+                        return gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || "";
+                    }
+                }
+            } catch (e) {}
+            return "";
+        }
+
+        const ANDROID_MODEL_DB = {
+            // Samsung Galaxy S / Z / A Series
+            "SM-S938": "Samsung Galaxy S25 Ultra",
+            "SM-S936": "Samsung Galaxy S25+",
+            "SM-S931": "Samsung Galaxy S25",
+            "SM-S928": "Samsung Galaxy S24 Ultra",
+            "SM-S926": "Samsung Galaxy S24+",
+            "SM-S921": "Samsung Galaxy S24",
+            "SM-S721": "Samsung Galaxy S24 FE",
+            "SM-S918": "Samsung Galaxy S23 Ultra",
+            "SM-S916": "Samsung Galaxy S23+",
+            "SM-S911": "Samsung Galaxy S23",
+            "SM-S711": "Samsung Galaxy S23 FE",
+            "SM-S908": "Samsung Galaxy S22 Ultra",
+            "SM-S906": "Samsung Galaxy S22+",
+            "SM-S901": "Samsung Galaxy S22",
+            "SM-F956": "Samsung Galaxy Z Fold6",
+            "SM-F946": "Samsung Galaxy Z Fold5",
+            "SM-F741": "Samsung Galaxy Z Flip6",
+            "SM-F731": "Samsung Galaxy Z Flip5",
+            "SM-A566": "Samsung Galaxy A56 5G",
+            "SM-A556": "Samsung Galaxy A55 5G",
+            "SM-A546": "Samsung Galaxy A54 5G",
+            "SM-A536": "Samsung Galaxy A53 5G",
+            "SM-A356": "Samsung Galaxy A35 5G",
+            "SM-A346": "Samsung Galaxy A34 5G",
+            "SM-A256": "Samsung Galaxy A25 5G",
+            "SM-A155": "Samsung Galaxy A15",
+            "SM-A156": "Samsung Galaxy A15 5G",
+            "SM-A055": "Samsung Galaxy A05",
+            "SM-A057": "Samsung Galaxy A05s",
+
+            // Xiaomi / Redmi / POCO
+            "24129PN74G": "Xiaomi 15",
+            "2410DPN6CC": "Xiaomi 15 Pro",
+            "24030PN60G": "Xiaomi 14",
+            "2405CPX3DG": "Xiaomi 14 Ultra",
+            "23127PN0CG": "Xiaomi 14",
+            "2407FPN8EG": "Xiaomi 14T Pro",
+            "2406APNFAG": "Xiaomi 14T",
+            "23078PND5G": "Xiaomi 13T Pro",
+            "2306EPN60G": "Xiaomi 13T",
+            "2312DRA50G": "Redmi Note 13 Pro 5G",
+            "23090RA98G": "Redmi Note 13 Pro+ 5G",
+            "23129RAA4G": "Redmi Note 13",
+            "24094RAD4G": "Redmi Note 14 Pro 5G",
+            "24115RA8EG": "Redmi Note 14 Pro+ 5G",
+            "2311DRK48G": "POCO X6 Pro 5G",
+            "23122PCD1G": "POCO X6 5G",
+            "24069PC21G": "POCO F6",
+            "23113RKC6G": "POCO F6 Pro",
+
+            // OPPO
+            "CPH2659": "OPPO Find X8 Pro",
+            "CPH2651": "OPPO Find X8",
+            "CPH2581": "OPPO Find X7 Ultra",
+            "CPH2607": "OPPO Reno12 Pro 5G",
+            "CPH2625": "OPPO Reno12 5G",
+            "CPH2599": "OPPO Reno11 Pro 5G",
+            "CPH2591": "OPPO Reno11 5G",
+            "CPH2669": "OPPO Reno13 5G",
+            "CPH2697": "OPPO Reno13 Pro 5G",
+            "CPH2639": "OPPO A3 Pro 5G",
+            "CPH2557": "OPPO A79 5G",
+            "CPH2577": "OPPO A58",
+
+            // vivo / iQOO
+            "V2408": "vivo X200 Pro",
+            "V2415": "vivo X200",
+            "V2324A": "vivo X100 Pro",
+            "V2309": "vivo X100",
+            "V2352": "vivo V40 Pro",
+            "V2348": "vivo V40",
+            "V2327": "vivo V30 Pro",
+            "V2318": "vivo V30",
+            "V2417": "vivo Y28",
+            "I2301": "iQOO 12",
+            "I2401": "iQOO 13",
+
+            // realme
+            "RMX3851": "realme GT 6",
+            "RMX3840": "realme 12 Pro+ 5G",
+            "RMX3842": "realme 12 Pro 5G",
+            "RMX3930": "realme C65"
+        };
+
         async function detectDeviceDetail() {
             const ua = navigator.userAgent;
             const w = Math.min(window.screen.width, window.screen.height);
             const h = Math.max(window.screen.width, window.screen.height);
+            const dpr = window.devicePixelRatio || 1;
+            const gpu = getWebGLGpuInfo();
 
-            let app = "เบราว์เซอร์ทั่วไป";
+            let app = "เบราว์เซอร์";
             if (/Instagram/i.test(ua)) app = "เปิดผ่าน IG";
             else if (/Line/i.test(ua)) app = "เปิดผ่าน LINE";
             else if (/FBAN|FBAV/i.test(ua)) app = "เปิดผ่าน Facebook/Messenger";
-            else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) app = "Safari";
-            else if (/Chrome/i.test(ua)) app = "Chrome";
+            else if (/TikTok/i.test(ua)) app = "เปิดผ่าน TikTok";
+            else if (/CriOS|Chrome/i.test(ua)) app = "Chrome";
+            else if (/Safari/i.test(ua)) app = "Safari";
 
+            // 1. กรณี iPhone (ใช้ Screen Resolution + DPR + WebGL GPU เพื่อระบุรุ่นจริง)
             if (/iPhone/i.test(ua)) {
-                let modelGuess = "iPhone";
-                const res = `${w}x${h}`;
-                if (res === "440x956") modelGuess = "iPhone 16 Pro Max";
-                else if (res === "402x874") modelGuess = "iPhone 16 Pro";
-                else if (res === "430x932") modelGuess = "iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus";
-                else if (res === "393x852") modelGuess = "iPhone 14 Pro / 15 / 15 Pro / 16";
-                else if (res === "428x926") modelGuess = "iPhone 12 Pro Max / 13 Pro Max / 14 Plus";
-                else if (res === "390x844") modelGuess = "iPhone 12 / 12 Pro / 13 / 13 Pro / 14 / 16e";
-                else if (res === "375x812") modelGuess = "iPhone X / XS / 11 Pro / 12 mini / 13 mini";
-                else if (res === "414x896") modelGuess = "iPhone XR / XS Max / 11 / 11 Pro Max";
-                else if (res === "375x667") modelGuess = "iPhone SE / 8";
-                return `${modelGuess} (${app})`;
+                const res = `${w}x${h}@${dpr}`;
+                let chipInfo = "";
+                if (/A18 Pro/i.test(gpu)) chipInfo = " [ชิป A18 Pro]";
+                else if (/A18/i.test(gpu)) chipInfo = " [ชิป A18]";
+                else if (/A17 Pro/i.test(gpu)) chipInfo = " [ชิป A17 Pro]";
+                else if (/A16/i.test(gpu)) chipInfo = " [ชิป A16]";
+                else if (/A15/i.test(gpu)) chipInfo = " [ชิป A15]";
+
+                let modelExact = "Apple iPhone";
+                if (res === "440x956@3") modelExact = "Apple iPhone 16 Pro Max";
+                else if (res === "402x874@3") modelExact = "Apple iPhone 16 Pro";
+                else if (res === "430x932@3") {
+                    if (/A18/i.test(gpu)) modelExact = "Apple iPhone 16 Plus";
+                    else if (/A17 Pro/i.test(gpu)) modelExact = "Apple iPhone 15 Pro Max";
+                    else if (/A16/i.test(gpu)) modelExact = "Apple iPhone 14 Pro Max / 15 Plus";
+                    else modelExact = "Apple iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus";
+                } else if (res === "393x852@3") {
+                    if (/A18/i.test(gpu)) modelExact = "Apple iPhone 16";
+                    else if (/A17 Pro/i.test(gpu)) modelExact = "Apple iPhone 15 Pro";
+                    else if (/A16/i.test(gpu)) modelExact = "Apple iPhone 14 Pro / 15";
+                    else modelExact = "Apple iPhone 14 Pro / 15 / 15 Pro / 16";
+                } else if (res === "428x926@3") {
+                    modelExact = /A15/i.test(gpu) ? "Apple iPhone 13 Pro Max / 14 Plus" : "Apple iPhone 12 Pro Max / 13 Pro Max / 14 Plus";
+                } else if (res === "390x844@3") {
+                    if (/A18/i.test(gpu)) modelExact = "Apple iPhone 16e";
+                    else if (/A15/i.test(gpu)) modelExact = "Apple iPhone 13 / 13 Pro / 14";
+                    else modelExact = "Apple iPhone 12 / 12 Pro / 13 / 13 Pro / 14 / 16e";
+                } else if (res === "375x812@3") {
+                    modelExact = "Apple iPhone X / XS / 11 Pro / 12 mini / 13 mini";
+                } else if (res === "414x896@3") {
+                    modelExact = "Apple iPhone XS Max / 11 Pro Max";
+                } else if (res === "414x896@2") {
+                    modelExact = "Apple iPhone XR / 11";
+                } else if (res === "375x667@2") {
+                    modelExact = "Apple iPhone SE (Gen 2/3) / 8";
+                }
+
+                const iosVerMatch = ua.match(/OS\s([\d_]+)/i);
+                const iosVer = iosVerMatch ? ` • iOS ${iosVerMatch[1].replace(/_/g, ".")}` : "";
+
+                return `${modelExact}${chipInfo}${iosVer} (${app})`;
             }
 
-            if (/iPad/i.test(ua)) return `iPad (${app})`;
+            // 2. กรณี iPad
+            if (/iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+                return `Apple iPad (${w}x${h}) (${app})`;
+            }
 
+            // 3. กรณี Android (ดึงรหัสโมเดลจริงจาก HighEntropyValues + User-Agent)
             if (/Android/i.test(ua)) {
                 let rawModel = "";
-                const match = ua.match(/Android\s[\d.]+;\s([^;)]+)/i);
-                if (match && match[1] && match[1].trim() !== "K") {
-                    rawModel = match[1].trim();
-                } else if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+                let androidVer = "";
+                let brandHint = "";
+
+                const verMatch = ua.match(/Android\s([\d.]+)/i);
+                if (verMatch) androidVer = ` • Android ${verMatch[1]}`;
+
+                // ดึงค่าจริงจาก Client Hints API (แม่นยำสูงสุดบน Chrome/Android สมัยใหม่)
+                if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
                     try {
-                        const hints = await navigator.userAgentData.getHighEntropyValues(["model"]);
-                        if (hints.model) rawModel = hints.model;
+                        const hints = await navigator.userAgentData.getHighEntropyValues(["model", "platformVersion", "brands"]);
+                        if (hints.model && hints.model.trim() !== "") {
+                            rawModel = hints.model.trim();
+                        }
+                        if (hints.platformVersion) {
+                            const majorVer = parseInt(hints.platformVersion.split(".")[0], 10);
+                            if (majorVer > 0) androidVer = ` • Android ${majorVer}`;
+                        }
                     } catch (e) {}
                 }
 
-                const modelMap = {
-                    "SM-S938": "Samsung Galaxy S25 Ultra",
-                    "SM-S936": "Samsung Galaxy S25+",
-                    "SM-S931": "Samsung Galaxy S25",
-                    "SM-S928": "Samsung Galaxy S24 Ultra",
-                    "SM-S926": "Samsung Galaxy S24+",
-                    "SM-S921": "Samsung Galaxy S24",
-                    "SM-S918": "Samsung Galaxy S23 Ultra",
-                    "SM-S911": "Samsung Galaxy S23",
-                    "SM-A556": "Samsung Galaxy A55",
-                    "SM-A546": "Samsung Galaxy A54",
-                    "SM-A356": "Samsung Galaxy A35"
-                };
+                // สำรองจาก User-Agent หากไม่ได้เปิด HighEntropyValues
+                if (!rawModel) {
+                    const uaMatch = ua.match(/Android\s[\d.]+;\s([^;)]+)/i);
+                    if (uaMatch && uaMatch[1] && uaMatch[1].trim() !== "K") {
+                        rawModel = uaMatch[1].trim();
+                    }
+                }
 
-                let friendlyModel = "มือถือ Android";
+                let resolvedName = "";
                 if (rawModel) {
-                    friendlyModel = `Android (${rawModel})`;
-                    for (const prefix in modelMap) {
-                        if (rawModel.toUpperCase().startsWith(prefix)) {
-                            friendlyModel = modelMap[prefix];
+                    const upperCode = rawModel.toUpperCase();
+                    for (const prefix in ANDROID_MODEL_DB) {
+                        if (upperCode.startsWith(prefix)) {
+                            resolvedName = `${ANDROID_MODEL_DB[prefix]} [รหัส ${rawModel}]`;
                             break;
                         }
                     }
+
+                    // หากไม่พบในฐานข้อมูล ให้แยกยี่ห้อจากคำนำหน้ารหัสโมเดลจริง
+                    if (!resolvedName) {
+                        if (upperCode.startsWith("SM-")) brandHint = "Samsung";
+                        else if (upperCode.startsWith("CPH")) brandHint = "OPPO";
+                        else if (upperCode.startsWith("RMX")) brandHint = "realme";
+                        else if (/^V\d{4}/.test(upperCode)) brandHint = "vivo";
+                        else if (/^\d{7}[A-Z0-9]{3}$/.test(upperCode)) brandHint = "Xiaomi / Redmi / POCO";
+                        else if (upperCode.startsWith("PIXEL")) brandHint = "Google";
+
+                        resolvedName = brandHint ? `${brandHint} (รหัสโมเดล: ${rawModel})` : `Android (รหัสโมเดล: ${rawModel})`;
+                    }
+                } else {
+                    resolvedName = `Android (${w}x${h}${gpu ? ` • GPU: ${gpu.replace(/ANGLE \(|, Direct3D.*|\)/g, "").trim()}` : ""})`;
                 }
-                return `${friendlyModel} (${app})`;
+
+                return `${resolvedName}${androidVer} (${app})`;
             }
 
             if (/Windows/i.test(ua)) return `คอมพิวเตอร์ Windows (${app})`;
-            if (/Mac/i.test(ua)) return `Mac (${app})`;
-            return `อุปกรณ์ไม่ทราบชนิด (${app})`;
+            if (/Mac/i.test(ua)) return `Apple Mac (${app})`;
+            return `อุปกรณ์อื่นๆ (${app})`;
         }
 
         // ==========================================
@@ -821,13 +1108,14 @@
         }
 
         // ==========================================
-        // 4. ระบบส่งและดึงบันทึก (Cloud Sync + ล้างประวัติรหัส 54321)
+        // 4. ระบบส่งและดึงบันทึก (Cloud Sync + Dashboard เต็มจอ)
         // ==========================================
         function getFormattedDateTime() {
             const now = new Date();
             return now.toLocaleString('th-TH', {
                 day: '2-digit',
                 month: 'short',
+                year: '2-digit',
                 hour: '2-digit',
                 minute: '2-digit',
                 second: '2-digit'
@@ -865,9 +1153,62 @@
             }).catch(() => {});
         }
 
+        function setLogFilter(filterType, btnEl) {
+            currentFilter = filterType;
+            document.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderLogsTable();
+        }
+
+        function renderLogsTable() {
+            const logsContainer = document.getElementById("trackerLogs");
+            const filtered = currentFilter === "ALL"
+                ? allCachedLogs
+                : allCachedLogs.filter(item => item.type === currentFilter);
+
+            if (filtered.length === 0) {
+                logsContainer.innerHTML = "<div style='padding:32px; text-align:center; color:#64748b; font-size:13.5px;'>ไม่พบรายการบันทึกในหมวดหมู่นี้</div>";
+                return;
+            }
+
+            logsContainer.innerHTML = filtered.map(item => {
+                let badgeClass = "badge-view";
+                let badgeLabel = "เข้าดูเว็บ";
+                if (item.type === "CAPTURE") {
+                    badgeClass = "badge-capture";
+                    badgeLabel = "แคปหน้าจอ / สลับแอป";
+                } else if (item.type === "SHARE") {
+                    badgeClass = "badge-share";
+                    badgeLabel = "แชร์ / คัดลอกลิงก์";
+                } else if (item.type === "GPS") {
+                    badgeClass = "badge-gps";
+                    badgeLabel = "พิกัด GPS แม่นยำ";
+                }
+
+                const mapHtml = item.mapUrl
+                    ? `<a href="${item.mapUrl}" target="_blank" class="map-btn-link">[เปิดดูใน Google Maps]</a>`
+                    : "";
+
+                return `
+                    <div class="log-row">
+                        <div class="log-row-top">
+                            <span class="badge ${badgeClass}">${badgeLabel}</span>
+                            <strong>${item.uid || 'ผู้เข้าชม'}</strong>
+                            <span style="color:#334155;">— ${item.detail}</span>
+                        </div>
+                        <div class="log-details-grid">
+                            <span><strong>อุปกรณ์:</strong> ${item.device || 'ไม่ทราบอุปกรณ์'}</span>
+                            <span><strong>พื้นที่:</strong> ${item.location || 'ไม่ทราบตำแหน่ง'} ${mapHtml}</span>
+                            <span><strong>เวลา:</strong> ${item.time}${item.duration ? ` (เปิดค้างไว้ ${item.duration} วินาที)` : ''}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
         async function fetchLogsFromCloud() {
             const logsContainer = document.getElementById("trackerLogs");
-            logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:10px;'>กำลังดึงข้อมูลล่าสุด...</div>";
+            logsContainer.innerHTML = "<div style='padding:30px; text-align:center; color:#64748b;'>กำลังดึงข้อมูลล่าสุด...</div>";
 
             try {
                 const res = await fetch(`https://ntfy.sh/${CLOUD_CHANNEL}/json?poll=1&since=all`);
@@ -894,63 +1235,39 @@
 
                 parsedLogs = parsedLogs.filter(item => item.type !== "CLEAR_CMD" && (item.ts || 0) > latestClearTs);
                 parsedLogs.reverse();
+                allCachedLogs = parsedLogs;
 
+                // อัปเดตสถิติในการ์ดทั้ง 4 ช่อง
                 const uniqueDevices = new Set(parsedLogs.map(x => x.uid));
                 const viewCount = parsedLogs.filter(x => x.type === "VIEW").length;
                 const gpsCount = parsedLogs.filter(x => x.type === "GPS").length;
                 const capCount = parsedLogs.filter(x => x.type === "CAPTURE").length;
 
-                document.getElementById("viewCountText").textContent = viewCount;
-                document.getElementById("gpsCountText").textContent = gpsCount;
-                document.getElementById("capCountText").textContent = capCount;
+                document.getElementById("statTotalViews").textContent = viewCount;
+                document.getElementById("statGpsCount").textContent = gpsCount;
+                document.getElementById("statCapCount").textContent = capCount;
+                document.getElementById("statUniqueDevices").textContent = uniqueDevices.size;
+                document.getElementById("lastUpdatedTime").textContent = getFormattedDateTime();
 
-                if (parsedLogs.length === 0) {
-                    logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:12px;'>ยังไม่มีประวัติการเข้าดูครับ</div>";
-                    return;
-                }
-
-                let alertBanner = "";
+                const alertEl = document.getElementById("multiDeviceAlert");
                 if (uniqueDevices.size > 1) {
-                    alertBanner = `<div style="background:#fff3bf; color:#d9480f; padding:6px 8px; border-radius:8px; margin-bottom:8px; font-size:11px; font-weight:500;">⚠️ พบการเปิดลิงก์จาก ${uniqueDevices.size} เครื่อง (อาจมีการแชร์ลิงก์ส่งต่อ)</div>`;
+                    alertEl.style.display = "block";
+                    alertEl.textContent = `แจ้งเตือน: ตรวจพบการเปิดลิงก์จาก ${uniqueDevices.size} อุปกรณ์ที่แตกต่างกัน (อาจมีการส่งต่อลิงก์ให้ผู้อื่นเปิดดู)`;
+                } else {
+                    alertEl.style.display = "none";
                 }
 
-                logsContainer.innerHTML = alertBanner + parsedLogs.map(item => {
-                    let tagClass = "tag-view";
-                    let tagLabel = "👁️ เข้าดู";
-                    if (item.type === "CAPTURE") {
-                        tagClass = "tag-capture";
-                        tagLabel = "📸 แคป/สลับจอ";
-                    } else if (item.type === "SHARE") {
-                        tagClass = "tag-share";
-                        tagLabel = "🔗 แชร์/คัดลอก";
-                    } else if (item.type === "GPS") {
-                        tagClass = "tag-gps";
-                        tagLabel = "📍 GPS แม่นยำ";
-                    }
-
-                    const mapHtml = item.mapUrl ? ` <a href="${item.mapUrl}" target="_blank" style="color:#e75480; font-weight:600;">[เปิดแผนที่]</a>` : "";
-
-                    return `
-                        <div class="tracker-log-item">
-                            <span class="${tagClass}">${tagLabel}</span>
-                            <strong>${item.uid || 'ผู้เข้าชม'}</strong> : ${item.detail}
-                            <div class="log-meta">📱 อุปกรณ์: ${item.device}</div>
-                            <div class="log-meta">📍 พื้นที่: ${item.location || 'ไม่ทราบตำแหน่ง'}${mapHtml}</div>
-                            <div class="log-meta">⏰ เวลา: ${item.time}${item.duration ? ` (เปิดค้างไว้ ${item.duration} วิ)` : ''}</div>
-                        </div>
-                    `;
-                }).join("");
+                renderLogsTable();
             } catch (err) {
-                logsContainer.innerHTML = "<div style='color:#d94370; padding:10px;'>ไม่สามารถเชื่อมต่อข้อมูลได้ ลองกดรีเฟรชอีกครั้ง</div>";
+                logsContainer.innerHTML = "<div style='padding:30px; text-align:center; color:#dc2626;'>ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณากดปุ่มรีเฟรชข้อมูลอีกครั้ง</div>";
             }
         }
 
-        function toggleTrackerModal() {
-            const modal = document.getElementById("trackerModal");
-            modal.classList.toggle("open");
-            if (modal.classList.contains("open")) {
-                fetchLogsFromCloud();
-            }
+        function activateFullScreenAdmin() {
+            document.body.classList.add("admin-active");
+            document.getElementById("letterWrapper").style.display = "none";
+            document.getElementById("adminDashboard").classList.add("active");
+            fetchLogsFromCloud();
         }
 
         function toggleClearBox() {
@@ -968,7 +1285,7 @@
             const statusMsg = document.getElementById("clearStatusMsg");
 
             if (inputVal !== CLEAR_PASSWORD) {
-                statusMsg.textContent = "❌ รหัสผ่านไม่ถูกต้อง";
+                statusMsg.textContent = "รหัสผ่านไม่ถูกต้อง";
                 return;
             }
 
@@ -986,7 +1303,7 @@
             fetchLogsFromCloud();
         }
 
-        // แตะลับ 3 ครั้งที่มุมซ้ายล่างสุด
+        // แตะลับ 3 ครั้งมุมซ้ายล่าง (เปลี่ยนเป็นหน้า Admin เต็มจอทันที)
         let secretTapCount = 0;
         let secretTapTimer = null;
         document.getElementById("secretZone").addEventListener("click", () => {
@@ -996,9 +1313,7 @@
 
             if (secretTapCount >= 3) {
                 secretTapCount = 0;
-                const badge = document.getElementById("trackerBadge");
-                badge.classList.add("visible");
-                toggleTrackerModal();
+                activateFullScreenAdmin();
             }
         });
 
@@ -1034,19 +1349,19 @@
         // 5. โหลดหน้าเว็บ & แอนิเมชัน
         // ==========================================
         window.addEventListener("DOMContentLoaded", () => {
+            if (isAdminMode) {
+                // โหมด ?me=1: ซ่อนหน้าจดหมายทั้งหมด และเปิดหน้า Dashboard เต็มจอที่เป็นทางการทันที
+                activateFullScreenAdmin();
+                return;
+            }
+
             document.getElementById("p1-title").textContent = contentData.p1Title;
             document.getElementById("p1-sub").textContent = contentData.p1Sub;
             document.getElementById("openBtn").textContent = contentData.btnText;
             createFloatingHearts();
 
-            if (isAdminMode) {
-                document.getElementById("trackerBadge").classList.add("visible");
-                fetchLogsFromCloud();
-            } else {
-                // แสดงป๊อปอัปขอตำแหน่งหน้าแรกทันที
-                document.getElementById("gpsPopupOverlay").classList.add("show");
-                sendLogToCloud("VIEW", "เปิดเข้าหน้าเว็บ (หน้าแรก)");
-            }
+            document.getElementById("gpsPopupOverlay").classList.add("show");
+            sendLogToCloud("VIEW", "เปิดเข้าหน้าเว็บ (หน้าแรก)");
         });
 
         function createFloatingHearts() {
