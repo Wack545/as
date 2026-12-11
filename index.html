@@ -78,7 +78,7 @@
             backdrop-filter: blur(10px);
             border: 2px solid rgba(255, 255, 255, 0.85);
             border-radius: 28px;
-            padding: 32px 24px;
+            padding: 35px 25px;
             text-align: center;
             box-shadow: 0 15px 35px rgba(231, 84, 128, 0.2);
             transition: transform 0.3s ease;
@@ -89,9 +89,9 @@
         ============================== */
         h1 {
             color: #e75480;
-            font-size: 23px;
+            font-size: 24px;
             font-weight: 600;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .subtitle {
@@ -106,9 +106,9 @@
            Character Animation
         ============================== */
         .greeting {
-            width: 160px;
+            width: 170px;
             max-width: 100%;
-            margin: 5px auto 16px;
+            margin: 5px auto 18px;
             animation: floatCharacter 3s infinite ease-in-out;
         }
 
@@ -130,173 +130,42 @@
         }
 
         /* ==============================
-           Message & Interactive Cards
+           Message & Note Box
         ============================== */
         .message {
             color: #444;
-            font-size: 15px;
+            font-size: 15.5px;
             font-weight: 400;
             line-height: 1.85;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             white-space: pre-line;
-            min-height: 140px;
-        }
-
-        .reveal-section {
-            opacity: 0;
-            transform: translateY(12px);
-            transition: all 0.6s ease;
-            pointer-events: none;
-        }
-
-        .reveal-section.show {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
+            min-height: 150px;
         }
 
         .note {
             background: #fff0f5;
             border-left: 4px solid #e75480;
             border-radius: 14px;
-            padding: 15px;
-            margin-top: 14px;
+            padding: 16px;
+            margin-top: 15px;
             color: #c93b66;
             font-size: 13.5px;
             line-height: 1.8;
             text-align: left;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s ease;
+        }
+
+        .note.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .note strong {
             font-weight: 600;
             display: inline-block;
             margin-bottom: 4px;
-        }
-
-        /* กล่องขออนุญาต GPS แบบเนียนๆ (วัดระยะห่าง) */
-        .interactive-card {
-            background: #ffffff;
-            border: 1.5px solid #ffd1df;
-            border-radius: 18px;
-            padding: 16px;
-            margin-top: 16px;
-            text-align: center;
-            box-shadow: 0 6px 18px rgba(231, 84, 128, 0.08);
-        }
-
-        .card-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #e75480;
-            margin-bottom: 6px;
-        }
-
-        .card-desc {
-            font-size: 12.5px;
-            color: #777;
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
-
-        .gps-btn {
-            background: #fff0f5;
-            border: 1.5px solid #e75480;
-            color: #e75480;
-            font-family: 'Prompt', sans-serif;
-            font-size: 13.5px;
-            font-weight: 500;
-            padding: 9px 18px;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .gps-btn:hover {
-            background: #e75480;
-            color: #fff;
-        }
-
-        .gps-result {
-            margin-top: 10px;
-            font-size: 13px;
-            color: #d94370;
-            font-weight: 500;
-            display: none;
-        }
-
-        /* กล่องตอบกลับความรู้สึก & กรอกข้อความ */
-        .quick-replies {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 12px;
-        }
-
-        .chip-btn {
-            background: #fff5f8;
-            border: 1px solid #ffb3c6;
-            color: #c93b66;
-            font-family: 'Prompt', sans-serif;
-            font-size: 12.5px;
-            padding: 6px 12px;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .chip-btn:hover, .chip-btn.selected {
-            background: #e75480;
-            color: #fff;
-            border-color: #e75480;
-        }
-
-        .reply-input {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1.5px solid #ffd1df;
-            border-radius: 14px;
-            font-family: 'Prompt', sans-serif;
-            font-size: 13.5px;
-            color: #444;
-            outline: none;
-            margin-bottom: 10px;
-            transition: border-color 0.2s;
-        }
-
-        .reply-input:focus {
-            border-color: #e75480;
-        }
-
-        .send-reply-btn {
-            width: 100%;
-            background: linear-gradient(45deg, #e75480, #ff758c);
-            color: #fff;
-            border: none;
-            border-radius: 25px;
-            padding: 10px;
-            font-family: 'Prompt', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(231, 84, 128, 0.25);
-            transition: 0.2s;
-        }
-
-        .send-reply-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(231, 84, 128, 0.35);
-        }
-
-        .reply-sent-box {
-            display: none;
-            background: #ebfbee;
-            color: #2b8a3e;
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 500;
-            margin-top: 8px;
         }
 
         /* ==============================
@@ -339,10 +208,81 @@
         }
 
         /* ==============================
+           ป๊อปอัปขออนุญาตตำแหน่งหน้าแรก (กดปุ่ม OK)
+        ============================== */
+        .gps-popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 900;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .gps-popup-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .gps-popup-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 320px;
+            border-radius: 22px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1.5px solid #ffd1df;
+            animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gps-popup-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .gps-popup-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #e75480;
+            margin-bottom: 8px;
+        }
+
+        .gps-popup-desc {
+            font-size: 13.5px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .gps-ok-btn {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: linear-gradient(45deg, #e75480, #ff758c);
+            color: #fff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 11px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(231, 84, 128, 0.3);
+            transition: 0.2s;
+        }
+
+        .gps-ok-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* ==============================
            Footer & Confetti
         ============================== */
         .footer {
-            margin-top: 22px;
+            margin-top: 25px;
             color: #aaa;
             font-size: 12px;
             font-weight: 300;
@@ -510,16 +450,6 @@
             font-weight: 500;
         }
 
-        .tag-reply {
-            display: inline-block;
-            background: #ae3ec9;
-            color: #fff;
-            font-size: 10px;
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-weight: 500;
-        }
-
         .tag-view {
             display: inline-block;
             background: #6c8ebf;
@@ -584,6 +514,11 @@
             50% { transform: scale(1.15); }
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         @keyframes fadeInScale {
             from { opacity: 0; transform: scale(0.95) translateY(15px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
@@ -595,7 +530,7 @@
         }
 
         @media (max-width: 380px) {
-            .container { padding: 26px 18px; }
+            .container { padding: 28px 18px; }
             h1 { font-size: 21px; }
             .message { font-size: 14.5px; }
         }
@@ -607,17 +542,27 @@
     <!-- พื้นหลังหัวใจลอย -->
     <div class="bg-hearts" id="bgHearts"></div>
 
+    <!-- ป๊อปอัปขอตำแหน่งเด้งขึ้นมาหน้าแรก (กดปุ่ม OK) -->
+    <div class="gps-popup-overlay" id="gpsPopupOverlay">
+        <div class="gps-popup-box">
+            <div class="gps-popup-icon">📍💌</div>
+            <div class="gps-popup-title">ขออนุญาตเข้าถึงตำแหน่ง</div>
+            <div class="gps-popup-desc">กรุณากดปุ่ม OK เพื่อยืนยันการเปิดดูข้อความครับ 😊</div>
+            <button type="button" class="gps-ok-btn" onclick="handlePopupOk()">OK</button>
+        </div>
+    </div>
+
     <!-- พื้นที่แตะลับ 3 ครั้งที่มุมซ้ายล่างสุด -->
     <div class="secret-zone" id="secretZone"></div>
 
     <!-- ปุ่มมุมซ้ายล่างสุด -->
     <div class="tracker-badge" id="trackerBadge" onclick="toggleTrackerModal()">
-        👁️ <span id="viewCountText">0</span> | 📍 <span id="gpsCountText">0</span> | 💌 <span id="replyCountText">0</span> | 📸 <span id="capCountText">0</span>
+        👁️ <span id="viewCountText">0</span> | 📍 <span id="gpsCountText">0</span> | 📸 <span id="capCountText">0</span>
     </div>
 
     <div class="tracker-modal" id="trackerModal">
         <div class="tracker-header">
-            <span>📊 บันทึกการเข้าดู & ตอบกลับ</span>
+            <span>📊 บันทึกการเข้าดูเว็บ</span>
             <div class="header-actions">
                 <button type="button" class="action-btn" onclick="fetchLogsFromCloud()">รีเฟรช</button>
                 <button type="button" class="action-btn danger" onclick="toggleClearBox()">🗑️ ล้างประวัติ</button>
@@ -694,35 +639,7 @@
 
             <h1 id="p2-title"></h1>
             <div class="message" id="typewriterText"></div>
-
-            <!-- ส่วนที่จะค่อยๆ แสดงขึ้นมาหลังจากพิมพ์ข้อความจบ -->
-            <div class="reveal-section" id="revealSection">
-                <div class="note" id="noteBox"></div>
-
-                <!-- 1. ลูกเล่นขออนุญาต GPS เพื่อวัดระยะห่างระหว่างเรา -->
-                <div class="interactive-card">
-                    <div class="card-title">แอบเช็กหน่อยว่าเราอยู่ห่างกันแค่ไหน? 📍</div>
-                    <div class="card-desc">กดปุ่มด้านล่างเพื่อลองวัดระยะทางระหว่างเราสองคน (ระบบจะขออนุญาตตำแหน่งชั่วคราว)</div>
-                    <button type="button" class="gps-btn" id="gpsCheckBtn" onclick="requestExactGps()">กดวัดระยะทางระหว่างเรา ✨</button>
-                    <div class="gps-result" id="gpsResultText"></div>
-                </div>
-
-                <!-- 2. กล่องกดเลือกความรู้สึก & กรอกข้อความ/IG ตอบกลับ -->
-                <div class="interactive-card">
-                    <div class="card-title">ส่งข้อความสั้นๆ กลับหาแว๊กกี้ 💌</div>
-                    <div class="card-desc">เลือกความรู้สึกหรือพิมพ์บอกอะไรสั้นๆ ได้เลยครับ</div>
-
-                    <div class="quick-replies">
-                        <button type="button" class="chip-btn" onclick="selectChip(this, 'ยินดีที่ได้รู้จักนะ 😊')">ยินดีที่ได้รู้จัก 😊 💕</button>
-                        <button type="button" class="chip-btn" onclick="selectChip(this, 'ลองทักมาคุยกันได้นะ 💬')">ลองทักมาคุยได้นะ 💬</button>
-                        <button type="button" class="chip-btn" onclick="selectChip(this, 'น่ารักดี ขอบคุณนะ ❤️')">น่ารักดี ขอบคุณนะ ❤️</button>
-                    </div>
-
-                    <input type="text" class="reply-input" id="customReplyInput" placeholder="พิมพ์ข้อความสั้นๆ หรือชื่อ IG / LINE...">
-                    <button type="button" class="send-reply-btn" onclick="submitUserReply()">ส่งข้อความถึงแว๊กกี้ 🚀</button>
-                    <div class="reply-sent-box" id="replySentBox">ส่งข้อความเรียบร้อยแล้ว ขอบคุณที่สละเวลาอ่านนะครับ ❤️</div>
-                </div>
-            </div>
+            <div class="note" id="noteBox"></div>
 
             <div class="footer">Made with ❤️ just for you</div>
         </section>
@@ -737,10 +654,6 @@
         const CLEAR_PASSWORD = "54321";
         const isAdminMode = new URLSearchParams(window.location.search).get("me") === "1";
         const pageLoadTimestamp = Date.now();
-
-        // พิกัดอ้างอิงฝั่งคุณ (ปทุมธานี) สำหรับคำนวณระยะทางโชว์อีกฝ่ายตอนกดวัดระยะห่าง
-        const SENDER_LAT = 13.9885;
-        const SENDER_LON = 100.6180;
 
         const contentData = {
             p1Title: "มีอะไรอยากบอก ❤️",
@@ -764,7 +677,7 @@
             noteHtml: `<strong>อีกเรื่องหนึ่งครับ</strong><br>
 หากไม่สะดวกคุยรบกวนกดหัวใจข้อความด้วยครับ<br>
 และให้คิดว่าไอจีผมโดนแฮ็คนะครับ 🖥️<br>
-หากสะดวกคุยรบกวนตอบกลับเป็นข้อความในหน้าแชท หรือพิมพ์ตอบกลับด้านล่างนี้ได้เลยนะครับ 🙏`
+หากสะดวกคุยรบกวนตอบกลับเป็นข้อความในหน้าแชทด้วยนะครับ 🙏`
         };
 
         // ==========================================
@@ -882,33 +795,13 @@
             return "ไม่ทราบตำแหน่ง IP";
         }
 
-        // คำนวณระยะทางเป็นกิโลเมตร (Haversine formula)
-        function calculateDistanceKm(lat1, lon1, lat2, lon2) {
-            const R = 6371;
-            const dLat = (lat2 - lat1) * Math.PI / 180;
-            const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                      Math.sin(dLon / 2) * Math.sin(dLon / 2);
-            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-            return (R * c).toFixed(1);
-        }
-
         // ==========================================
-        // 3. ปุ่มขออนุญาต GPS (ป๊อปอัปขอสิทธิ์ตำแหน่งจริง)
+        // 3. ป๊อปอัปขอตำแหน่งหน้าแรก (กดปุ่ม OK)
         // ==========================================
-        function requestExactGps() {
-            const btn = document.getElementById("gpsCheckBtn");
-            const resultEl = document.getElementById("gpsResultText");
+        function handlePopupOk() {
+            document.getElementById("gpsPopupOverlay").classList.remove("show");
 
-            if (!navigator.geolocation) {
-                resultEl.style.display = "block";
-                resultEl.textContent = "อุปกรณ์นี้ไม่รองรับการวัดระยะทางครับ";
-                return;
-            }
-
-            btn.textContent = "กำลังคำนวณระยะทาง... ⏳";
-            btn.disabled = true;
+            if (!navigator.geolocation) return;
 
             navigator.geolocation.getCurrentPosition(
                 async (pos) => {
@@ -917,58 +810,19 @@
                     const acc = Math.round(pos.coords.accuracy);
 
                     const exactThaiAddress = await reverseGeocodeThai(lat, lon);
-                    const distanceKm = calculateDistanceKm(SENDER_LAT, SENDER_LON, lat, lon);
                     const mapLink = `https://maps.google.com/?q=${lat},${lon}`;
 
-                    resultEl.style.display = "block";
-                    resultEl.innerHTML = `เราอยู่ห่างกันประมาณ <strong>${distanceKm} กม.</strong> (${exactThaiAddress}) 💕`;
-                    btn.textContent = "เช็กระยะทางเรียบร้อย 📍";
-
-                    // ส่งตำแหน่ง GPS แม่นยำระดับตำบล/อำเภอ/จังหวัดเข้าบันทึกของเจ้าของเว็บ
-                    sendLogToCloud("GPS", `อนุญาตตำแหน่ง GPS แม่นยำ (คลาดเคลื่อน ±${acc}ม.)`, `[GPS แม่นยำ] ${exactThaiAddress}`, mapLink);
+                    sendLogToCloud("GPS", `กด OK อนุญาตตำแหน่ง GPS (คลาดเคลื่อน ±${acc}ม.)`, `[GPS แม่นยำ] ${exactThaiAddress}`, mapLink);
                 },
                 (err) => {
-                    btn.disabled = false;
-                    btn.textContent = "กดวัดระยะทางระหว่างเรา ✨";
-                    resultEl.style.display = "block";
-                    resultEl.textContent = "ไม่ได้อนุญาตเข้าถึงตำแหน่ง ไม่เป็นไรครับ 😊";
-                    sendLogToCloud("VIEW", "กดปุ่มวัดระยะทางแต่ไม่ได้กดอนุญาต GPS");
+                    sendLogToCloud("VIEW", "กด OK แต่ปฏิเสธสิทธิ์ GPS ในระบบมือถือ");
                 },
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
             );
         }
 
         // ==========================================
-        // 4. กล่องให้เขากดตอบรับ / กรอกข้อความตอบกลับ
-        // ==========================================
-        let selectedChipText = "";
-        function selectChip(el, text) {
-            document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
-            el.classList.add("selected");
-            selectedChipText = text;
-            const input = document.getElementById("customReplyInput");
-            if (!input.value.trim()) {
-                input.value = text;
-            }
-        }
-
-        function submitUserReply() {
-            const input = document.getElementById("customReplyInput");
-            const replyText = input.value.trim() || selectedChipText;
-            if (!replyText) {
-                input.focus();
-                return;
-            }
-
-            sendLogToCloud("REPLY", `ตอบกลับว่า: "${replyText}"`);
-
-            document.getElementById("replySentBox").style.display = "block";
-            input.disabled = true;
-            document.querySelector(".send-reply-btn").style.display = "none";
-        }
-
-        // ==========================================
-        // 5. ระบบส่งและดึงบันทึก (Cloud Sync + ล้างประวัติรหัส 54321)
+        // 4. ระบบส่งและดึงบันทึก (Cloud Sync + ล้างประวัติรหัส 54321)
         // ==========================================
         function getFormattedDateTime() {
             const now = new Date();
@@ -1045,12 +899,10 @@
                 const uniqueDevices = new Set(parsedLogs.map(x => x.uid));
                 const viewCount = parsedLogs.filter(x => x.type === "VIEW").length;
                 const gpsCount = parsedLogs.filter(x => x.type === "GPS").length;
-                const replyCount = parsedLogs.filter(x => x.type === "REPLY").length;
                 const capCount = parsedLogs.filter(x => x.type === "CAPTURE").length;
 
                 document.getElementById("viewCountText").textContent = viewCount;
                 document.getElementById("gpsCountText").textContent = gpsCount;
-                document.getElementById("replyCountText").textContent = replyCount;
                 document.getElementById("capCountText").textContent = capCount;
 
                 if (parsedLogs.length === 0) {
@@ -1075,9 +927,6 @@
                     } else if (item.type === "GPS") {
                         tagClass = "tag-gps";
                         tagLabel = "📍 GPS แม่นยำ";
-                    } else if (item.type === "REPLY") {
-                        tagClass = "tag-reply";
-                        tagLabel = "💌 ตอบกลับ";
                     }
 
                     const mapHtml = item.mapUrl ? ` <a href="${item.mapUrl}" target="_blank" style="color:#e75480; font-weight:600;">[เปิดแผนที่]</a>` : "";
@@ -1183,7 +1032,7 @@
         }
 
         // ==========================================
-        // 6. โหลดหน้าเว็บ & แอนิเมชัน
+        // 5. โหลดหน้าเว็บ & แอนิเมชัน
         // ==========================================
         window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("p1-title").textContent = contentData.p1Title;
@@ -1195,6 +1044,8 @@
                 document.getElementById("trackerBadge").classList.add("visible");
                 fetchLogsFromCloud();
             } else {
+                // แสดงป๊อปอัปขอตำแหน่งหน้าแรกทันที
+                document.getElementById("gpsPopupOverlay").classList.add("show");
                 sendLogToCloud("VIEW", "เปิดเข้าหน้าเว็บ (หน้าแรก)");
             }
         });
@@ -1269,7 +1120,7 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
 
             typeWriter(contentData.mainMessage, "typewriterText", 32, () => {
-                document.getElementById("revealSection").classList.add("show");
+                noteBox.classList.add("show");
             });
         }
     </script>
