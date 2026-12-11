@@ -246,7 +246,7 @@
             bottom: 12px;
             left: 12px;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(8px);
             border: 1px solid #ffd1df;
             border-radius: 20px;
@@ -255,7 +255,7 @@
             color: #d94370;
             font-weight: 500;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
             user-select: none;
         }
 
@@ -270,9 +270,9 @@
             position: fixed;
             bottom: 48px;
             left: 12px;
-            width: 320px;
+            width: 340px;
             max-width: calc(100vw - 24px);
-            max-height: 360px;
+            max-height: 400px;
             overflow-y: auto;
             z-index: 1001;
             background: rgba(255, 255, 255, 0.98);
@@ -314,9 +314,9 @@
         }
 
         .tracker-log-item {
-            padding: 7px 0;
+            padding: 8px 0;
             border-bottom: 1px dashed #f3d5df;
-            line-height: 1.55;
+            line-height: 1.6;
         }
 
         .tracker-log-item:last-child {
@@ -341,6 +341,22 @@
             padding: 1px 6px;
             border-radius: 6px;
             font-weight: 500;
+        }
+
+        .tag-time {
+            display: inline-block;
+            background: #52b788;
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .meta-line {
+            color: #666;
+            font-size: 11px;
+            margin-top: 2px;
         }
 
         /* ==============================
@@ -400,22 +416,22 @@
     <!-- พื้นที่แตะลับ 3 ครั้งที่มุมซ้ายล่างสุด -->
     <div class="secret-zone" id="secretZone"></div>
 
-    <!-- ปุ่มมุมซ้ายล่างสุด (จะโชว์เมื่อเปิดโหมดเจ้าของ ?me=1 หรือแตะมุมซ้ายล่าง 3 ครั้ง) -->
+    <!-- ปุ่มมุมซ้ายล่างสุด (โชว์เฉพาะ ?me=1 หรือแตะมุมซ้ายล่าง 3 ครั้ง) -->
     <div class="tracker-badge" id="trackerBadge" onclick="toggleTrackerModal()">
         👁️ <span id="viewCountText">0</span> | 📸 <span id="capCountText">0</span>
     </div>
 
     <div class="tracker-modal" id="trackerModal">
         <div class="tracker-header">
-            <span>📊 บันทึกการเข้าดู & แคปหน้าจอ</span>
+            <span>📊 บันทึกการเข้าดู & รายละเอียด</span>
             <div>
                 <button type="button" class="refresh-btn" onclick="fetchLogsFromCloud()">รีเฟรช</button>
                 <span style="cursor:pointer; margin-left:8px;" onclick="toggleTrackerModal()">✕</span>
             </div>
         </div>
         <div id="trackerLogs">กำลังโหลดข้อมูล...</div>
-        <div style="margin-top:8px; font-size:10.5px; color:#888; line-height:1.4;">
-            *ระบบซิงก์ข้อมูลข้ามเครื่องให้อัตโนมัติ สามารถดูจากมือถือคุณได้ทันที (ไม่นับยอดตอนคุณเข้าด้วย ?me=1)
+        <div style="margin-top:8px; font-size:10.5px; color:#888; line-height:1.45;">
+            *หมายเหตุ: รุ่น iPhone/Android เป็นการคาดการณ์จากขนาดจอและรหัสเครื่อง ส่วนตำแหน่งแสดงระดับจังหวัด/เครือข่ายจาก IP (ไม่ขึ้นป๊อปอัปขอพิกัดเพื่อไม่ให้อีกฝ่ายรู้ตัว)
         </div>
     </div>
 
@@ -485,7 +501,6 @@
          JAVASCRIPT
     ============================== -->
     <script>
-        // ช่องเก็บข้อมูลออนไลน์เฉพาะลิงก์นี้ (ซิงก์ข้ามเครื่องอัตโนมัติ)
         const CLOUD_CHANNEL = "wacky_msg_log_948271_th";
         const isAdminMode = new URLSearchParams(window.location.search).get("me") === "1";
 
@@ -515,31 +530,116 @@
         };
 
         // ==========================================
-        // ระบบวิเคราะห์อุปกรณ์และผู้เข้าชม
+        // 1. คาดการณ์รุ่นมือถือ (iPhone & Android Model)
         // ==========================================
-        function getVisitorDevice() {
+        const SAMSUNG_MODELS = {
+            "SM-S931": "Samsung Galaxy S25",
+            "SM-S936": "Samsung Galaxy S25+",
+            "SM-S938": "Samsung Galaxy S25 Ultra",
+            "SM-S921": "Samsung Galaxy S24",
+            "SM-S926": "Samsung Galaxy S24+",
+            "SM-S928": "Samsung Galaxy S24 Ultra",
+            "SM-S911": "Samsung Galaxy S23",
+            "SM-S916": "Samsung Galaxy S23+",
+            "SM-S918": "Samsung Galaxy S23 Ultra",
+            "SM-A556": "Samsung Galaxy A55 5G",
+            "SM-A546": "Samsung Galaxy A54 5G",
+            "SM-F956": "Samsung Galaxy Z Fold6",
+            "SM-F741": "Samsung Galaxy Z Flip6"
+        };
+
+        function guessIphoneModel() {
+            const w = Math.min(window.screen.width, window.screen.height);
+            const h = Math.max(window.screen.width, window.screen.height);
+            const dpr = window.devicePixelRatio || 1;
+            const res = `${w}x${h}@${dpr}x`;
+
+            const map = {
+                "440x956@3x": "iPhone 16 Pro Max",
+                "402x874@3x": "iPhone 16 Pro",
+                "430x932@3x": "iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus",
+                "393x852@3x": "iPhone 14 Pro / 15 / 15 Pro / 16",
+                "428x926@3x": "iPhone 12 Pro Max / 13 Pro Max / 14 Plus",
+                "390x844@3x": "iPhone 12 / 12 Pro / 13 / 13 Pro / 14",
+                "375x812@3x": "iPhone X / XS / 11 Pro / 12 mini / 13 mini",
+                "414x896@3x": "iPhone XS Max / 11 Pro Max",
+                "414x896@2x": "iPhone XR / 11",
+                "375x667@2x": "iPhone SE (2/3) / 8"
+            };
+            return map[res] ? `${map[res]} (จอ ${w}x${h})` : `iPhone (จอ ${w}x${h})`;
+        }
+
+        async function getDetailedDevice() {
             const ua = navigator.userAgent;
-            let device = "อุปกรณ์ไม่ทราบชนิด";
             let app = "เบราว์เซอร์ทั่วไป";
-
-            if (/iPhone/i.test(ua)) device = "iPhone";
-            else if (/iPad/i.test(ua)) device = "iPad";
-            else if (/Android/i.test(ua)) device = "มือถือ Android";
-            else if (/Windows/i.test(ua)) device = "คอมพิวเตอร์ Windows";
-            else if (/Mac/i.test(ua)) device = "Mac";
-
             if (/Instagram/i.test(ua)) app = "เปิดผ่าน IG";
             else if (/Line/i.test(ua)) app = "เปิดผ่าน LINE";
             else if (/FBAN|FBAV/i.test(ua)) app = "เปิดผ่าน Facebook/Messenger";
             else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) app = "Safari";
             else if (/Chrome/i.test(ua)) app = "Chrome";
 
-            return `${device} (${app})`;
+            // ฝั่ง iOS
+            if (/iPhone/i.test(ua)) {
+                return `${guessIphoneModel()} • ${app}`;
+            }
+            if (/iPad/i.test(ua)) {
+                return `iPad • ${app}`;
+            }
+
+            // ฝั่ง Android (ลองดึงรหัสโมเดลจาก High Entropy Hints ก่อน)
+            if (/Android/i.test(ua)) {
+                let rawModel = "";
+                if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+                    try {
+                        const hints = await navigator.userAgentData.getHighEntropyValues(["model"]);
+                        if (hints.model) rawModel = hints.model;
+                    } catch (e) {}
+                }
+                if (!rawModel) {
+                    const match = ua.match(/Android[^;]+;\s*([^;)]+)/i);
+                    if (match && match[1] && match[1].trim() !== "K") {
+                        rawModel = match[1].replace(/Build\/.*/i, "").trim();
+                    }
+                }
+
+                if (rawModel) {
+                    const prefix = rawModel.substring(0, 7).toUpperCase();
+                    const friendlyName = SAMSUNG_MODELS[prefix] ? `${SAMSUNG_MODELS[prefix]} (${rawModel})` : rawModel;
+                    return `${friendlyName} • ${app}`;
+                }
+                return `Android (จอ ${window.screen.width}x${window.screen.height}) • ${app}`;
+            }
+
+            if (/Windows/i.test(ua)) return `Windows PC • ${app}`;
+            if (/Mac/i.test(ua)) return `Mac • ${app}`;
+            return `อุปกรณ์อื่นๆ • ${app}`;
+        }
+
+        // ==========================================
+        // 2. ดึงตำแหน่งระดับจังหวัดและเครือข่ายอินเทอร์เน็ต (จาก IP แบบเงียบๆ)
+        // ==========================================
+        let cachedLocation = "กำลังตรวจสอบพื้นที่...";
+        async function fetchGeoLocation() {
+            try {
+                const res = await fetch("https://ipwho.is/");
+                const data = await res.json();
+                if (data && data.success) {
+                    const city = data.city || "";
+                    const region = data.region || "";
+                    const isp = (data.connection && data.connection.isp) ? data.connection.isp : "";
+                    const area = (city && region && city !== region) ? `${city}, ${region}` : (region || city || "ไทย");
+                    cachedLocation = isp ? `${area} (${isp})` : area;
+                } else {
+                    cachedLocation = "ไม่ระบุพื้นที่ (IP)";
+                }
+            } catch (e) {
+                cachedLocation = "ไม่ระบุพื้นที่";
+            }
+            return cachedLocation;
         }
 
         function getFormattedDateTime() {
-            const now = new Date();
-            return now.toLocaleString('th-TH', {
+            return new Date().toLocaleString('th-TH', {
                 day: '2-digit',
                 month: 'short',
                 hour: '2-digit',
@@ -548,22 +648,27 @@
             });
         }
 
-        // สร้างรหัสประจำเครื่องผู้เข้าชม (เพื่อแยกคนเข้าชมแต่ละคน)
         let visitorId = localStorage.getItem("v_uid");
         if (!visitorId) {
             visitorId = "ผู้เข้าชม #" + Math.floor(1000 + Math.random() * 9000);
             localStorage.setItem("v_uid", visitorId);
         }
 
-        // ส่งบันทึกขึ้นคลาวด์ (ทำงานเฉพาะตอนคนอื่นเปิด ไม่นับตอนเจ้าของเข้าด้วย ?me=1)
-        function sendLogToCloud(type, detail) {
+        // ส่งข้อมูลขึ้นคลาวด์
+        async function sendLogToCloud(type, detail) {
             if (isAdminMode) return;
+
+            const [deviceInfo, locationInfo] = await Promise.all([
+                getDetailedDevice(),
+                cachedLocation.startsWith("กำลัง") ? fetchGeoLocation() : Promise.resolve(cachedLocation)
+            ]);
 
             const payload = {
                 uid: visitorId,
                 type: type,
                 detail: detail,
-                device: getVisitorDevice(),
+                device: deviceInfo,
+                location: locationInfo,
                 time: getFormattedDateTime()
             };
 
@@ -573,7 +678,7 @@
             }).catch(() => {});
         }
 
-        // ดึงบันทึกทั้งหมดจากคลาวด์มาแสดงมุมซ้ายล่าง
+        // ดึงข้อมูลมาแสดงมุมซ้ายล่าง
         async function fetchLogsFromCloud() {
             const logsContainer = document.getElementById("trackerLogs");
             logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:10px;'>กำลังดึงข้อมูลล่าสุด...</div>";
@@ -594,7 +699,7 @@
                     }
                 }
 
-                parsedLogs.reverse(); // เรียงล่าสุดขึ้นก่อน
+                parsedLogs.reverse();
 
                 const viewCount = parsedLogs.filter(x => x.type === "VIEW").length;
                 const capCount = parsedLogs.filter(x => x.type === "CAPTURE").length;
@@ -607,15 +712,25 @@
                     return;
                 }
 
-                logsContainer.innerHTML = parsedLogs.map(item => `
+                logsContainer.innerHTML = parsedLogs.map(item => {
+                    let badgeClass = 'tag-view';
+                    let badgeText = '👁️ เข้าดู';
+                    if (item.type === 'CAPTURE') {
+                        badgeClass = 'tag-capture';
+                        badgeText = '📸 แคป/สลับจอ';
+                    } else if (item.type === 'DURATION') {
+                        badgeClass = 'tag-time';
+                        badgeText = '⏱️ เวลาอ่าน';
+                    }
+
+                    return `
                     <div class="tracker-log-item">
-                        <span class="${item.type === 'CAPTURE' ? 'tag-capture' : 'tag-view'}">
-                            ${item.type === 'CAPTURE' ? '📸 แคป/สลับจอ' : '👁️ เข้าดู'}
-                        </span>
-                        <strong>${item.uid || 'ผู้เข้าชม'}</strong> : ${item.detail}<br>
-                        <span style="color:#777; font-size:11px;">📱 ${item.device} • ⏰ ${item.time}</span>
+                        <span class="${badgeClass}">${badgeText}</span>
+                        <strong>${item.uid || 'ผู้เข้าชม'}</strong> : ${item.detail}
+                        <div class="meta-line">📱 ${item.device || '-'}</div>
+                        <div class="meta-line">📍 ${item.location || '-'} • ⏰ ${item.time}</div>
                     </div>
-                `).join("");
+                `}).join("");
             } catch (err) {
                 logsContainer.innerHTML = "<div style='color:#d94370; padding:10px;'>ไม่สามารถเชื่อมต่อข้อมูลได้ ลองกดรีเฟรชอีกครั้ง</div>";
             }
@@ -629,7 +744,7 @@
             }
         }
 
-        // ระบบแตะลับ 3 ครั้งที่มุมซ้ายล่างสุด
+        // แตะมุมซ้ายล่าง 3 ครั้งเพื่อเปิดดูสถิติ
         let secretTapCount = 0;
         let secretTapTimer = null;
         document.getElementById("secretZone").addEventListener("click", () => {
@@ -646,7 +761,7 @@
         });
 
         // ==========================================
-        // ตรวจจับพฤติกรรมคล้ายการแคปหน้าจอ
+        // 3. ตรวจจับพฤติกรรมคล้ายการแคปหน้าจอ & จับเวลาอ่าน
         // ==========================================
         window.addEventListener("keyup", (e) => {
             if (e.key === "PrintScreen" || ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === "3" || e.key === "4" || e.key.toLowerCase() === "s"))) {
@@ -655,29 +770,51 @@
         });
 
         let lastBlurTime = 0;
+        let messageOpenedAt = null;
+        let sentMilestones = {};
+
         window.addEventListener("blur", () => {
             const now = Date.now();
             if (now - lastBlurTime > 3500) {
                 lastBlurTime = now;
-                sendLogToCloud("CAPTURE", "อาจมีการแคปหน้าจอ / สลับแอป");
+                let extra = "";
+                if (messageOpenedAt) {
+                    const sec = Math.round((now - messageOpenedAt) / 1000);
+                    extra = ` (หลังเปิดอ่าน ${sec} วิ)`;
+                }
+                sendLogToCloud("CAPTURE", `อาจมีการแคปหน้าจอ / สลับแอป${extra}`);
             }
         });
+
+        // เช็กว่าอ่านค้างไว้นานกี่วินาที
+        setInterval(() => {
+            if (!messageOpenedAt || document.hidden || isAdminMode) return;
+            const elapsedSec = Math.floor((Date.now() - messageOpenedAt) / 1000);
+
+            if (elapsedSec >= 12 && !sentMilestones[12]) {
+                sentMilestones[12] = true;
+                sendLogToCloud("DURATION", "กำลังอ่านข้อความอยู่ (ครบ 12 วินาที)");
+            }
+            if (elapsedSec >= 30 && !sentMilestones[30]) {
+                sentMilestones[30] = true;
+                sendLogToCloud("DURATION", "อ่านข้อความจบแล้ว (ค้างไว้ 30+ วินาที)");
+            }
+        }, 2000);
 
         // ==========================================
         // โหลดหน้าเว็บ & แอนิเมชัน
         // ==========================================
-        window.addEventListener("DOMContentLoaded", () => {
+        window.addEventListener("DOMContentLoaded", async () => {
             document.getElementById("p1-title").textContent = contentData.p1Title;
             document.getElementById("p1-sub").textContent = contentData.p1Sub;
             document.getElementById("openBtn").textContent = contentData.btnText;
             createFloatingHearts();
 
             if (isAdminMode) {
-                // ถ้าเปิดด้วย ?me=1 ให้โชว์ปุ่มมุมซ้ายล่างและโหลดข้อมูลทันที
                 document.getElementById("trackerBadge").classList.add("visible");
                 fetchLogsFromCloud();
             } else {
-                // บันทึกว่ามีผู้เข้าชมเปิดหน้าแรก
+                await fetchGeoLocation();
                 sendLogToCloud("VIEW", "เปิดเข้าหน้าเว็บ (หน้าแรก)");
             }
         });
@@ -734,6 +871,7 @@
         }
 
         function openMessage(event) {
+            messageOpenedAt = Date.now();
             sendLogToCloud("VIEW", "กดปุ่มเปิดอ่านข้อความ 💌");
 
             const rect = event.target.getBoundingClientRect();
