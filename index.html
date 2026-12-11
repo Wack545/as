@@ -246,7 +246,7 @@
             bottom: 12px;
             left: 12px;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(8px);
             border: 1px solid #ffd1df;
             border-radius: 20px;
@@ -255,7 +255,7 @@
             color: #d94370;
             font-weight: 500;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             user-select: none;
         }
 
@@ -323,6 +323,12 @@
             border-bottom: none;
         }
 
+        .log-meta {
+            color: #666;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
         .tag-capture {
             display: inline-block;
             background: #ff4d6d;
@@ -341,22 +347,6 @@
             padding: 1px 6px;
             border-radius: 6px;
             font-weight: 500;
-        }
-
-        .tag-time {
-            display: inline-block;
-            background: #52b788;
-            color: #fff;
-            font-size: 10px;
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-weight: 500;
-        }
-
-        .meta-line {
-            color: #666;
-            font-size: 11px;
-            margin-top: 2px;
         }
 
         /* ==============================
@@ -416,22 +406,22 @@
     <!-- พื้นที่แตะลับ 3 ครั้งที่มุมซ้ายล่างสุด -->
     <div class="secret-zone" id="secretZone"></div>
 
-    <!-- ปุ่มมุมซ้ายล่างสุด (โชว์เฉพาะ ?me=1 หรือแตะมุมซ้ายล่าง 3 ครั้ง) -->
+    <!-- ปุ่มมุมซ้ายล่างสุด -->
     <div class="tracker-badge" id="trackerBadge" onclick="toggleTrackerModal()">
         👁️ <span id="viewCountText">0</span> | 📸 <span id="capCountText">0</span>
     </div>
 
     <div class="tracker-modal" id="trackerModal">
         <div class="tracker-header">
-            <span>📊 บันทึกการเข้าดู & รายละเอียด</span>
+            <span>📊 บันทึกการเข้าดู & แคปหน้าจอ</span>
             <div>
                 <button type="button" class="refresh-btn" onclick="fetchLogsFromCloud()">รีเฟรช</button>
                 <span style="cursor:pointer; margin-left:8px;" onclick="toggleTrackerModal()">✕</span>
             </div>
         </div>
         <div id="trackerLogs">กำลังโหลดข้อมูล...</div>
-        <div style="margin-top:8px; font-size:10.5px; color:#888; line-height:1.45;">
-            *หมายเหตุ: รุ่น iPhone/Android เป็นการคาดการณ์จากขนาดจอและรหัสเครื่อง ส่วนตำแหน่งแสดงระดับจังหวัด/เครือข่ายจาก IP (ไม่ขึ้นป๊อปอัปขอพิกัดเพื่อไม่ให้อีกฝ่ายรู้ตัว)
+        <div style="margin-top:8px; font-size:10px; color:#999; line-height:1.45;">
+            *รุ่นมือถือและจังหวัดประเมินจากขนาดจอและ IP อัตโนมัติโดยไม่ขึ้นป๊อปอัปขออนุญาต (ระบบมือถือปิดกั้นชื่อรุ่นย่อยและระดับตำบลเพื่อความเป็นส่วนตัว)
         </div>
     </div>
 
@@ -503,6 +493,7 @@
     <script>
         const CLOUD_CHANNEL = "wacky_msg_log_948271_th";
         const isAdminMode = new URLSearchParams(window.location.search).get("me") === "1";
+        const pageLoadTimestamp = Date.now();
 
         const contentData = {
             p1Title: "มีอะไรอยากบอก ❤️",
@@ -530,47 +521,14 @@
         };
 
         // ==========================================
-        // 1. คาดการณ์รุ่นมือถือ (iPhone & Android Model)
+        // 1. คาดการณ์รุ่นมือถือ / อุปกรณ์
         // ==========================================
-        const SAMSUNG_MODELS = {
-            "SM-S931": "Samsung Galaxy S25",
-            "SM-S936": "Samsung Galaxy S25+",
-            "SM-S938": "Samsung Galaxy S25 Ultra",
-            "SM-S921": "Samsung Galaxy S24",
-            "SM-S926": "Samsung Galaxy S24+",
-            "SM-S928": "Samsung Galaxy S24 Ultra",
-            "SM-S911": "Samsung Galaxy S23",
-            "SM-S916": "Samsung Galaxy S23+",
-            "SM-S918": "Samsung Galaxy S23 Ultra",
-            "SM-A556": "Samsung Galaxy A55 5G",
-            "SM-A546": "Samsung Galaxy A54 5G",
-            "SM-F956": "Samsung Galaxy Z Fold6",
-            "SM-F741": "Samsung Galaxy Z Flip6"
-        };
-
-        function guessIphoneModel() {
+        async function detectDeviceDetail() {
+            const ua = navigator.userAgent;
             const w = Math.min(window.screen.width, window.screen.height);
             const h = Math.max(window.screen.width, window.screen.height);
             const dpr = window.devicePixelRatio || 1;
-            const res = `${w}x${h}@${dpr}x`;
 
-            const map = {
-                "440x956@3x": "iPhone 16 Pro Max",
-                "402x874@3x": "iPhone 16 Pro",
-                "430x932@3x": "iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus",
-                "393x852@3x": "iPhone 14 Pro / 15 / 15 Pro / 16",
-                "428x926@3x": "iPhone 12 Pro Max / 13 Pro Max / 14 Plus",
-                "390x844@3x": "iPhone 12 / 12 Pro / 13 / 13 Pro / 14",
-                "375x812@3x": "iPhone X / XS / 11 Pro / 12 mini / 13 mini",
-                "414x896@3x": "iPhone XS Max / 11 Pro Max",
-                "414x896@2x": "iPhone XR / 11",
-                "375x667@2x": "iPhone SE (2/3) / 8"
-            };
-            return map[res] ? `${map[res]} (จอ ${w}x${h})` : `iPhone (จอ ${w}x${h})`;
-        }
-
-        async function getDetailedDevice() {
-            const ua = navigator.userAgent;
             let app = "เบราว์เซอร์ทั่วไป";
             if (/Instagram/i.test(ua)) app = "เปิดผ่าน IG";
             else if (/Line/i.test(ua)) app = "เปิดผ่าน LINE";
@@ -578,68 +536,184 @@
             else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) app = "Safari";
             else if (/Chrome/i.test(ua)) app = "Chrome";
 
-            // ฝั่ง iOS
+            // ฝั่ง iPhone: วิเคราะห์กลุ่มรุ่นจากความละเอียดหน้าจอ
             if (/iPhone/i.test(ua)) {
-                return `${guessIphoneModel()} • ${app}`;
-            }
-            if (/iPad/i.test(ua)) {
-                return `iPad • ${app}`;
+                let modelGuess = "iPhone";
+                const res = `${w}x${h}`;
+                if (res === "440x956") modelGuess = "iPhone 16 Pro Max";
+                else if (res === "402x874") modelGuess = "iPhone 16 Pro";
+                else if (res === "430x932") modelGuess = "iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus";
+                else if (res === "393x852") modelGuess = "iPhone 14 Pro / 15 / 15 Pro / 16";
+                else if (res === "428x926") modelGuess = "iPhone 12 Pro Max / 13 Pro Max / 14 Plus";
+                else if (res === "390x844") modelGuess = "iPhone 12 / 12 Pro / 13 / 13 Pro / 14 / 16e";
+                else if (res === "375x812") modelGuess = "iPhone X / XS / 11 Pro / 12 mini / 13 mini";
+                else if (res === "414x896") modelGuess = "iPhone XR / XS Max / 11 / 11 Pro Max";
+                else if (res === "375x667") modelGuess = "iPhone SE / 8";
+                return `${modelGuess} (${app})`;
             }
 
-            // ฝั่ง Android (ลองดึงรหัสโมเดลจาก High Entropy Hints ก่อน)
+            if (/iPad/i.test(ua)) return `iPad (${app})`;
+
+            // ฝั่ง Android: ลองดึงรหัสรุ่นจาก User-Agent หรือ Client Hints
             if (/Android/i.test(ua)) {
                 let rawModel = "";
-                if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+                const match = ua.match(/Android\s[\d.]+;\s([^;)]+)/i);
+                if (match && match[1] && match[1].trim() !== "K") {
+                    rawModel = match[1].trim();
+                } else if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
                     try {
                         const hints = await navigator.userAgentData.getHighEntropyValues(["model"]);
                         if (hints.model) rawModel = hints.model;
                     } catch (e) {}
                 }
-                if (!rawModel) {
-                    const match = ua.match(/Android[^;]+;\s*([^;)]+)/i);
-                    if (match && match[1] && match[1].trim() !== "K") {
-                        rawModel = match[1].replace(/Build\/.*/i, "").trim();
+
+                const modelMap = {
+                    "SM-S938": "Samsung Galaxy S25 Ultra",
+                    "SM-S936": "Samsung Galaxy S25+",
+                    "SM-S931": "Samsung Galaxy S25",
+                    "SM-S928": "Samsung Galaxy S24 Ultra",
+                    "SM-S926": "Samsung Galaxy S24+",
+                    "SM-S921": "Samsung Galaxy S24",
+                    "SM-S918": "Samsung Galaxy S23 Ultra",
+                    "SM-S911": "Samsung Galaxy S23",
+                    "SM-A556": "Samsung Galaxy A55",
+                    "SM-A546": "Samsung Galaxy A54"
+                };
+
+                let friendlyModel = "มือถือ Android";
+                if (rawModel) {
+                    friendlyModel = `Android (${rawModel})`;
+                    for (const prefix in modelMap) {
+                        if (rawModel.toUpperCase().startsWith(prefix)) {
+                            friendlyModel = modelMap[prefix];
+                            break;
+                        }
                     }
                 }
-
-                if (rawModel) {
-                    const prefix = rawModel.substring(0, 7).toUpperCase();
-                    const friendlyName = SAMSUNG_MODELS[prefix] ? `${SAMSUNG_MODELS[prefix]} (${rawModel})` : rawModel;
-                    return `${friendlyName} • ${app}`;
-                }
-                return `Android (จอ ${window.screen.width}x${window.screen.height}) • ${app}`;
+                return `${friendlyModel} (${app})`;
             }
 
-            if (/Windows/i.test(ua)) return `Windows PC • ${app}`;
-            if (/Mac/i.test(ua)) return `Mac • ${app}`;
-            return `อุปกรณ์อื่นๆ • ${app}`;
+            if (/Windows/i.test(ua)) return `คอมพิวเตอร์ Windows (${app})`;
+            if (/Mac/i.test(ua)) return `Mac (${app})`;
+            return `อุปกรณ์ไม่ทราบชนิด (${app})`;
         }
 
         // ==========================================
-        // 2. ดึงตำแหน่งระดับจังหวัดและเครือข่ายอินเทอร์เน็ต (จาก IP แบบเงียบๆ)
+        // 2. ดึงตำแหน่งเป็นภาษาไทย (ระดับจังหวัด/พื้นที่ + เครือข่าย)
         // ==========================================
-        let cachedLocation = "กำลังตรวจสอบพื้นที่...";
-        async function fetchGeoLocation() {
+        const provinceThMap = {
+            "Bangkok": "กรุงเทพมหานคร",
+            "Pathum Thani": "ปทุมธานี",
+            "Nonthaburi": "นนทบุรี",
+            "Samut Prakan": "สมุทรปราการ",
+            "Samut Sakhon": "สมุทรสาคร",
+            "Nakhon Pathom": "นครปฐม",
+            "Phra Nakhon Si Ayutthaya": "พระนครศรีอยุธยา",
+            "Chon Buri": "ชลบุรี",
+            "Chonburi": "ชลบุรี",
+            "Rayong": "ระยอง",
+            "Chiang Mai": "เชียงใหม่",
+            "Chiang Rai": "เชียงราย",
+            "Khon Kaen": "ขอนแก่น",
+            "Nakhon Ratchasima": "นครราชสีมา",
+            "Ubon Ratchathani": "อุบลราชธานี",
+            "Udon Thani": "อุดรธานี",
+            "Phuket": "ภูเก็ต",
+            "Songkhla": "สงขลา",
+            "Surat Thani": "สุราษฎร์ธานี",
+            "Nakhon Si Thammarat": "นครศรีธรรมราช",
+            "Phitsanulok": "พิษณุโลก",
+            "Nakhon Sawan": "นครสวรรค์",
+            "Ratchaburi": "ราชบุรี",
+            "Kanchanaburi": "กาญจนบุรี",
+            "Saraburi": "สระบุรี",
+            "Chachoengsao": "ฉะเชิงเทรา",
+            "Prachuap Khiri Khan": "ประจวบคีรีขันธ์",
+            "Phetchaburi": "เพชรบุรี",
+            "Buriram": "บุรีรัมย์",
+            "Buri Ram": "บุรีรัมย์",
+            "Surin": "สุรินทร์",
+            "Sisaket": "ศรีสะเกษ",
+            "Si Sa Ket": "ศรีสะเกษ",
+            "Roi Et": "ร้อยเอ็ด",
+            "Maha Sarakham": "มหาสารคาม",
+            "Kalasin": "กาฬสินธุ์",
+            "Sakon Nakhon": "สกลนคร",
+            "Nakhon Phanom": "นครพนม",
+            "Nong Khai": "หนองคาย",
+            "Loei": "เลย",
+            "Chaiyaphum": "ชัยภูมิ",
+            "Lampang": "ลำปาง",
+            "Lamphun": "ลำพูน",
+            "Phrae": "แพร่",
+            "Nan": "น่าน",
+            "Phayao": "พะเยา",
+            "Mae Hong Son": "แม่ฮ่องสอน",
+            "Uttaradit": "อุตรดิตถ์",
+            "Sukhothai": "สุโขทัย",
+            "Tak": "ตาก",
+            "Kamphaeng Phet": "กำแพงเพชร",
+            "Phichit": "พิจิตร",
+            "Phetchabun": "เพชรบูรณ์",
+            "Uthai Thani": "อุทัยธานี",
+            "Chai Nat": "ชัยนาท",
+            "Sing Buri": "สิงห์บุรี",
+            "Ang Thong": "อ่างทอง",
+            "Lop Buri": "ลพบุรี",
+            "Lopburi": "ลพบุรี",
+            "Nakhon Nayok": "นครนายก",
+            "Prachin Buri": "ปราจีนบุรี",
+            "Sa Kaeo": "สระแก้ว",
+            "Chanthaburi": "จันทบุรี",
+            "Trat": "ตราด",
+            "Samut Songkhram": "สมุทรสงคราม",
+            "Suphan Buri": "สุพรรณบุรี",
+            "Chumphon": "ชุมพร",
+            "Ranong": "ระนอง",
+            "Phangnga": "พังงา",
+            "Phang Nga": "พังงา",
+            "Krabi": "กระบี่",
+            "Trang": "ตรัง",
+            "Phatthalung": "พัทลุง",
+            "Satun": "สตูล",
+            "Pattani": "ปัตตานี",
+            "Yala": "ยะลา",
+            "Narathiwat": "นราธิวาส",
+            "Mukdahan": "มุกดาหาร",
+            "Yasothon": "ยโสธร",
+            "Amnat Charoen": "อำนาจเจริญ",
+            "Bueng Kan": "บึงกาฬ",
+            "Nong Bua Lam Phu": "หนองบัวลำภู"
+        };
+
+        function translateProvinceToThai(regionName, cityName) {
+            const raw = (regionName || cityName || "").trim();
+            if (!raw) return "ไม่ทราบจังหวัด";
+            if (provinceThMap[raw]) return `จ.${provinceThMap[raw]}`;
+            if (cityName && provinceThMap[cityName.trim()]) return `จ.${provinceThMap[cityName.trim()]}`;
+            return `พื้นที่ ${raw}`;
+        }
+
+        let cachedLocationTh = null;
+        async function getThaiLocation() {
+            if (cachedLocationTh) return cachedLocationTh;
             try {
                 const res = await fetch("https://ipwho.is/");
                 const data = await res.json();
                 if (data && data.success) {
-                    const city = data.city || "";
-                    const region = data.region || "";
+                    const provTh = translateProvinceToThai(data.region, data.city);
+                    const countryTh = data.country_code === "TH" ? "ประเทศไทย" : (data.country || "");
                     const isp = (data.connection && data.connection.isp) ? data.connection.isp : "";
-                    const area = (city && region && city !== region) ? `${city}, ${region}` : (region || city || "ไทย");
-                    cachedLocation = isp ? `${area} (${isp})` : area;
-                } else {
-                    cachedLocation = "ไม่ระบุพื้นที่ (IP)";
+                    cachedLocationTh = `${provTh} ${countryTh}${isp ? ` • เน็ต ${isp}` : ""}`.trim();
+                    return cachedLocationTh;
                 }
-            } catch (e) {
-                cachedLocation = "ไม่ระบุพื้นที่";
-            }
-            return cachedLocation;
+            } catch (e) {}
+            return "ไม่ทราบตำแหน่ง (ระบบป้องกัน IP)";
         }
 
         function getFormattedDateTime() {
-            return new Date().toLocaleString('th-TH', {
+            const now = new Date();
+            return now.toLocaleString('th-TH', {
                 day: '2-digit',
                 month: 'short',
                 hour: '2-digit',
@@ -648,27 +722,31 @@
             });
         }
 
+        // รหัสประจำเครื่องผู้เข้าชม
         let visitorId = localStorage.getItem("v_uid");
         if (!visitorId) {
             visitorId = "ผู้เข้าชม #" + Math.floor(1000 + Math.random() * 9000);
             localStorage.setItem("v_uid", visitorId);
         }
 
-        // ส่งข้อมูลขึ้นคลาวด์
+        // ส่งบันทึกขึ้นคลาวด์
         async function sendLogToCloud(type, detail) {
             if (isAdminMode) return;
 
-            const [deviceInfo, locationInfo] = await Promise.all([
-                getDetailedDevice(),
-                cachedLocation.startsWith("กำลัง") ? fetchGeoLocation() : Promise.resolve(cachedLocation)
+            const [deviceInfo, locationTh] = await Promise.all([
+                detectDeviceDetail(),
+                getThaiLocation()
             ]);
+
+            const secondsSpent = Math.round((Date.now() - pageLoadTimestamp) / 1000);
 
             const payload = {
                 uid: visitorId,
                 type: type,
                 detail: detail,
                 device: deviceInfo,
-                location: locationInfo,
+                location: locationTh,
+                duration: secondsSpent,
                 time: getFormattedDateTime()
             };
 
@@ -678,7 +756,7 @@
             }).catch(() => {});
         }
 
-        // ดึงข้อมูลมาแสดงมุมซ้ายล่าง
+        // ดึงบันทึกทั้งหมดจากคลาวด์มาแสดงมุมซ้ายล่าง
         async function fetchLogsFromCloud() {
             const logsContainer = document.getElementById("trackerLogs");
             logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:10px;'>กำลังดึงข้อมูลล่าสุด...</div>";
@@ -712,25 +790,17 @@
                     return;
                 }
 
-                logsContainer.innerHTML = parsedLogs.map(item => {
-                    let badgeClass = 'tag-view';
-                    let badgeText = '👁️ เข้าดู';
-                    if (item.type === 'CAPTURE') {
-                        badgeClass = 'tag-capture';
-                        badgeText = '📸 แคป/สลับจอ';
-                    } else if (item.type === 'DURATION') {
-                        badgeClass = 'tag-time';
-                        badgeText = '⏱️ เวลาอ่าน';
-                    }
-
-                    return `
+                logsContainer.innerHTML = parsedLogs.map(item => `
                     <div class="tracker-log-item">
-                        <span class="${badgeClass}">${badgeText}</span>
+                        <span class="${item.type === 'CAPTURE' ? 'tag-capture' : 'tag-view'}">
+                            ${item.type === 'CAPTURE' ? '📸 แคป/สลับจอ' : '👁️ เข้าดู'}
+                        </span>
                         <strong>${item.uid || 'ผู้เข้าชม'}</strong> : ${item.detail}
-                        <div class="meta-line">📱 ${item.device || '-'}</div>
-                        <div class="meta-line">📍 ${item.location || '-'} • ⏰ ${item.time}</div>
+                        <div class="log-meta">📱 อุปกรณ์: ${item.device}</div>
+                        <div class="log-meta">📍 ตำแหน่ง: ${item.location || 'ไม่ทราบตำแหน่ง'}</div>
+                        <div class="log-meta">⏰ เวลา: ${item.time}${item.duration ? ` (เปิดค้างไว้ ${item.duration} วิ)` : ''}</div>
                     </div>
-                `}).join("");
+                `).join("");
             } catch (err) {
                 logsContainer.innerHTML = "<div style='color:#d94370; padding:10px;'>ไม่สามารถเชื่อมต่อข้อมูลได้ ลองกดรีเฟรชอีกครั้ง</div>";
             }
@@ -744,7 +814,7 @@
             }
         }
 
-        // แตะมุมซ้ายล่าง 3 ครั้งเพื่อเปิดดูสถิติ
+        // ระบบแตะลับ 3 ครั้งที่มุมซ้ายล่างสุด
         let secretTapCount = 0;
         let secretTapTimer = null;
         document.getElementById("secretZone").addEventListener("click", () => {
@@ -761,7 +831,7 @@
         });
 
         // ==========================================
-        // 3. ตรวจจับพฤติกรรมคล้ายการแคปหน้าจอ & จับเวลาอ่าน
+        // ตรวจจับพฤติกรรมคล้ายการแคปหน้าจอ
         // ==========================================
         window.addEventListener("keyup", (e) => {
             if (e.key === "PrintScreen" || ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === "3" || e.key === "4" || e.key.toLowerCase() === "s"))) {
@@ -770,41 +840,18 @@
         });
 
         let lastBlurTime = 0;
-        let messageOpenedAt = null;
-        let sentMilestones = {};
-
         window.addEventListener("blur", () => {
             const now = Date.now();
             if (now - lastBlurTime > 3500) {
                 lastBlurTime = now;
-                let extra = "";
-                if (messageOpenedAt) {
-                    const sec = Math.round((now - messageOpenedAt) / 1000);
-                    extra = ` (หลังเปิดอ่าน ${sec} วิ)`;
-                }
-                sendLogToCloud("CAPTURE", `อาจมีการแคปหน้าจอ / สลับแอป${extra}`);
+                sendLogToCloud("CAPTURE", "อาจมีการแคปหน้าจอ / สลับแอป");
             }
         });
-
-        // เช็กว่าอ่านค้างไว้นานกี่วินาที
-        setInterval(() => {
-            if (!messageOpenedAt || document.hidden || isAdminMode) return;
-            const elapsedSec = Math.floor((Date.now() - messageOpenedAt) / 1000);
-
-            if (elapsedSec >= 12 && !sentMilestones[12]) {
-                sentMilestones[12] = true;
-                sendLogToCloud("DURATION", "กำลังอ่านข้อความอยู่ (ครบ 12 วินาที)");
-            }
-            if (elapsedSec >= 30 && !sentMilestones[30]) {
-                sentMilestones[30] = true;
-                sendLogToCloud("DURATION", "อ่านข้อความจบแล้ว (ค้างไว้ 30+ วินาที)");
-            }
-        }, 2000);
 
         // ==========================================
         // โหลดหน้าเว็บ & แอนิเมชัน
         // ==========================================
-        window.addEventListener("DOMContentLoaded", async () => {
+        window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("p1-title").textContent = contentData.p1Title;
             document.getElementById("p1-sub").textContent = contentData.p1Sub;
             document.getElementById("openBtn").textContent = contentData.btnText;
@@ -814,7 +861,6 @@
                 document.getElementById("trackerBadge").classList.add("visible");
                 fetchLogsFromCloud();
             } else {
-                await fetchGeoLocation();
                 sendLogToCloud("VIEW", "เปิดเข้าหน้าเว็บ (หน้าแรก)");
             }
         });
@@ -871,7 +917,6 @@
         }
 
         function openMessage(event) {
-            messageOpenedAt = Date.now();
             sendLogToCloud("VIEW", "กดปุ่มเปิดอ่านข้อความ 💌");
 
             const rect = event.target.getBoundingClientRect();
