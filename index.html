@@ -43,7 +43,6 @@
             position: relative;
         }
 
-        /* โหมด Admin (?me=1) พื้นหลังโทนทางการเต็มจอ */
         body.admin-active {
             background: #f4f6f9;
             animation: none;
@@ -285,9 +284,6 @@
             animation: burstOut 1.2s ease-out forwards;
         }
 
-        /* ==============================
-           พื้นที่ลับมุมซ้ายล่าง (สำหรับโหมดปกติ)
-        ============================== */
         .secret-zone {
             position: fixed;
             bottom: 0;
@@ -386,7 +382,6 @@
             padding: 24px 16px 48px;
         }
 
-        /* การ์ดสรุปตัวเลข 4 ช่อง */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -426,7 +421,6 @@
         .stat-value.red { color: #dc2626; }
         .stat-value.amber { color: #d97706; }
 
-        /* กล่องยืนยันรหัสผ่านล้างประวัติ */
         .admin-clear-panel {
             display: none;
             background: #fef2f2;
@@ -454,7 +448,6 @@
             width: 160px;
         }
 
-        /* แถบแจ้งเตือนเปิดหลายเครื่อง */
         .multi-device-alert {
             display: none;
             background: #fffbeb;
@@ -467,106 +460,104 @@
             margin-bottom: 18px;
         }
 
-        /* กล่องรายการบันทึก */
-        .log-panel {
+        /* การ์ดสรุปแต่ละรอบการเข้าชม (Session Card) */
+        .session-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .session-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 14px;
-            overflow: hidden;
+            padding: 18px 20px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
         }
 
-        .log-panel-header {
-            background: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 14px 20px;
+        .session-header {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
         }
 
-        .log-panel-header h3 {
+        .session-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-size: 15px;
             font-weight: 600;
             color: #0f172a;
         }
 
-        .filter-tabs {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .filter-tab {
-            font-family: 'Prompt', sans-serif;
-            font-size: 12px;
-            padding: 5px 11px;
-            border-radius: 20px;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            color: #475569;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .filter-tab.active {
+        .session-number {
             background: #0f172a;
             color: #ffffff;
-            border-color: #0f172a;
-        }
-
-        .log-row {
-            padding: 16px 20px;
-            border-bottom: 1px solid #f1f5f9;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            transition: background 0.15s;
-        }
-
-        .log-row:hover {
-            background: #f8fafc;
-        }
-
-        .log-row:last-child {
-            border-bottom: none;
-        }
-
-        .log-row-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-        }
-
-        .badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 600;
+            font-size: 11.5px;
             padding: 2px 9px;
             border-radius: 6px;
-        }
-
-        .badge-view { background: #dbeafe; color: #1d4ed8; }
-        .badge-gps { background: #dcfce7; color: #15803d; }
-        .badge-capture { background: #fee2e2; color: #b91c1c; }
-        .badge-share { background: #fef3c7; color: #b45309; }
-
-        .log-details-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 6px 16px;
-            font-size: 12.5px;
-            color: #475569;
-            margin-top: 2px;
-        }
-
-        .log-details-grid span strong {
-            color: #1e293b;
             font-weight: 500;
+        }
+
+        .session-time-summary {
+            font-size: 12.5px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .session-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .info-item {
+            line-height: 1.5;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-size: 12px;
+            display: block;
+        }
+
+        .info-value {
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        .loc-badge-gps {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 5px;
+            margin-right: 4px;
+        }
+
+        .loc-badge-ip {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 5px;
+            margin-right: 4px;
         }
 
         .map-btn-link {
@@ -575,11 +566,57 @@
             color: #2563eb;
             font-weight: 600;
             text-decoration: none;
+            font-size: 12.5px;
         }
 
         .map-btn-link:hover {
             text-decoration: underline;
         }
+
+        /* ไทม์ไลน์การกระทำภายในรอบนั้น */
+        .timeline-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .timeline-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-left: 8px;
+            border-left: 2px solid #cbd5e1;
+        }
+
+        .timeline-item {
+            font-size: 13px;
+            color: #334155;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timeline-clock {
+            font-size: 12px;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 8px;
+            border-radius: 5px;
+        }
+
+        .badge-view { background: #dbeafe; color: #1d4ed8; }
+        .badge-gps { background: #dcfce7; color: #15803d; }
+        .badge-capture { background: #fee2e2; color: #b91c1c; }
+        .badge-share { background: #fef3c7; color: #b45309; }
 
         /* ==============================
            Keyframes
@@ -638,7 +675,7 @@
         <header class="admin-topbar">
             <div class="admin-title-group">
                 <h2>ระบบบันทึกการเข้าดูและตรวจสอบอุปกรณ์ผู้เข้าชม</h2>
-                <p>แสดงข้อมูลแบบเรียลไทม์ • อัปเดตล่าสุด: <span id="lastUpdatedTime">-</span></p>
+                <p>สรุปข้อมูลแยกตามรอบการเข้าชม • อัปเดตล่าสุด: <span id="lastUpdatedTime">-</span></p>
             </div>
             <div class="admin-controls">
                 <button type="button" class="btn-official primary" onclick="fetchLogsFromCloud()">รีเฟรชข้อมูล</button>
@@ -666,15 +703,15 @@
             <!-- การ์ดสรุปสถิติ -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-label">การเข้าชมทั้งหมด</div>
-                    <div class="stat-value blue" id="statTotalViews">0</div>
+                    <div class="stat-label">จำนวนครั้งที่เข้าชม</div>
+                    <div class="stat-value blue" id="statTotalSessions">0</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-label">พิกัด GPS แม่นยำ</div>
+                    <div class="stat-label">รอบที่ได้พิกัด GPS แม่นยำ</div>
                     <div class="stat-value green" id="statGpsCount">0</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-label">แคปหน้าจอ / สลับแอป</div>
+                    <div class="stat-label">แจ้งเตือนแคปหน้าจอ / สลับแอป</div>
                     <div class="stat-value red" id="statCapCount">0</div>
                 </div>
                 <div class="stat-card">
@@ -683,19 +720,10 @@
                 </div>
             </div>
 
-            <!-- ตารางรายการบันทึก -->
-            <div class="log-panel">
-                <div class="log-panel-header">
-                    <h3>ประวัติเหตุการณ์ล่าสุด</h3>
-                    <div class="filter-tabs">
-                        <button type="button" class="filter-tab active" onclick="setLogFilter('ALL', this)">ทั้งหมด</button>
-                        <button type="button" class="filter-tab" onclick="setLogFilter('GPS', this)">เฉพาะ GPS แม่นยำ</button>
-                        <button type="button" class="filter-tab" onclick="setLogFilter('CAPTURE', this)">เฉพาะแคปหน้าจอ</button>
-                        <button type="button" class="filter-tab" onclick="setLogFilter('VIEW', this)">เฉพาะการเข้าดู</button>
-                    </div>
-                </div>
-                <div id="trackerLogs">
-                    <div style="padding:30px; text-align:center; color:#64748b;">กำลังโหลดข้อมูลจากระบบ...</div>
+            <!-- รายการสรุปแยกตามครั้งที่เข้าชม -->
+            <div class="session-list" id="trackerLogs">
+                <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:32px; text-align:center; color:#64748b;">
+                    กำลังโหลดข้อมูลจากระบบ...
                 </div>
             </div>
         </div>
@@ -711,13 +739,13 @@
         <div class="gps-popup-overlay" id="gpsPopupOverlay">
             <div class="gps-popup-box">
                 <div class="gps-popup-icon">💌</div>
-                <div class="gps-popup-title">เปิดอ่าน</div>
+                <div class="gps-popup-title">เปิดจดหมาย</div>
                 <div class="gps-popup-desc">กรุณากดปุ่ม OK เพื่อเปิดดูข้อความครับ 😊</div>
                 <button type="button" class="gps-ok-btn" onclick="handlePopupOk()">OK</button>
             </div>
         </div>
 
-        <!-- พื้นที่แตะลับ 3 ครั้งมุมซ้ายล่าง (สำหรับเข้าหน้า Admin โดยไม่ต้องพิมพ์ ?me=1) -->
+        <!-- พื้นที่แตะลับ 3 ครั้งมุมซ้ายล่าง -->
         <div class="secret-zone" id="secretZone"></div>
 
         <main class="container">
@@ -782,8 +810,8 @@
         const CLEAR_PASSWORD = "54321";
         const isAdminMode = new URLSearchParams(window.location.search).get("me") === "1";
         const pageLoadTimestamp = Date.now();
-        let allCachedLogs = [];
-        let currentFilter = "ALL";
+        // รหัสประจำรอบการเข้าชม (1 รอบต่อการเปิดหน้าเว็บ 1 ครั้ง)
+        const currentSessionId = "S_" + pageLoadTimestamp + "_" + Math.floor(100 + Math.random() * 900);
 
         const contentData = {
             p1Title: "มีอะไรอยากบอก ❤️",
@@ -811,7 +839,7 @@
         };
 
         // ==========================================
-        // 1. ระบบระบุยี่ห้อและรุ่นมือถืออย่างแม่นยำ (Hardware + Model Code + WebGL GPU)
+        // 1. ระบบระบุยี่ห้อและรุ่นมือถืออย่างแม่นยำ
         // ==========================================
         function getWebGLGpuInfo() {
             try {
@@ -828,7 +856,6 @@
         }
 
         const ANDROID_MODEL_DB = {
-            // Samsung Galaxy S / Z / A Series
             "SM-S938": "Samsung Galaxy S25 Ultra",
             "SM-S936": "Samsung Galaxy S25+",
             "SM-S931": "Samsung Galaxy S25",
@@ -856,10 +883,6 @@
             "SM-A256": "Samsung Galaxy A25 5G",
             "SM-A155": "Samsung Galaxy A15",
             "SM-A156": "Samsung Galaxy A15 5G",
-            "SM-A055": "Samsung Galaxy A05",
-            "SM-A057": "Samsung Galaxy A05s",
-
-            // Xiaomi / Redmi / POCO
             "24129PN74G": "Xiaomi 15",
             "2410DPN6CC": "Xiaomi 15 Pro",
             "24030PN60G": "Xiaomi 14",
@@ -878,8 +901,6 @@
             "23122PCD1G": "POCO X6 5G",
             "24069PC21G": "POCO F6",
             "23113RKC6G": "POCO F6 Pro",
-
-            // OPPO
             "CPH2659": "OPPO Find X8 Pro",
             "CPH2651": "OPPO Find X8",
             "CPH2581": "OPPO Find X7 Ultra",
@@ -892,8 +913,6 @@
             "CPH2639": "OPPO A3 Pro 5G",
             "CPH2557": "OPPO A79 5G",
             "CPH2577": "OPPO A58",
-
-            // vivo / iQOO
             "V2408": "vivo X200 Pro",
             "V2415": "vivo X200",
             "V2324A": "vivo X100 Pro",
@@ -905,8 +924,6 @@
             "V2417": "vivo Y28",
             "I2301": "iQOO 12",
             "I2401": "iQOO 13",
-
-            // realme
             "RMX3851": "realme GT 6",
             "RMX3840": "realme 12 Pro+ 5G",
             "RMX3842": "realme 12 Pro 5G",
@@ -928,7 +945,6 @@
             else if (/CriOS|Chrome/i.test(ua)) app = "Chrome";
             else if (/Safari/i.test(ua)) app = "Safari";
 
-            // 1. กรณี iPhone (ใช้ Screen Resolution + DPR + WebGL GPU เพื่อระบุรุ่นจริง)
             if (/iPhone/i.test(ua)) {
                 const res = `${w}x${h}@${dpr}`;
                 let chipInfo = "";
@@ -973,12 +989,10 @@
                 return `${modelExact}${chipInfo}${iosVer} (${app})`;
             }
 
-            // 2. กรณี iPad
             if (/iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
                 return `Apple iPad (${w}x${h}) (${app})`;
             }
 
-            // 3. กรณี Android (ดึงรหัสโมเดลจริงจาก HighEntropyValues + User-Agent)
             if (/Android/i.test(ua)) {
                 let rawModel = "";
                 let androidVer = "";
@@ -987,7 +1001,6 @@
                 const verMatch = ua.match(/Android\s([\d.]+)/i);
                 if (verMatch) androidVer = ` • Android ${verMatch[1]}`;
 
-                // ดึงค่าจริงจาก Client Hints API (แม่นยำสูงสุดบน Chrome/Android สมัยใหม่)
                 if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
                     try {
                         const hints = await navigator.userAgentData.getHighEntropyValues(["model", "platformVersion", "brands"]);
@@ -1001,7 +1014,6 @@
                     } catch (e) {}
                 }
 
-                // สำรองจาก User-Agent หากไม่ได้เปิด HighEntropyValues
                 if (!rawModel) {
                     const uaMatch = ua.match(/Android\s[\d.]+;\s([^;)]+)/i);
                     if (uaMatch && uaMatch[1] && uaMatch[1].trim() !== "K") {
@@ -1019,7 +1031,6 @@
                         }
                     }
 
-                    // หากไม่พบในฐานข้อมูล ให้แยกยี่ห้อจากคำนำหน้ารหัสโมเดลจริง
                     if (!resolvedName) {
                         if (upperCode.startsWith("SM-")) brandHint = "Samsung";
                         else if (upperCode.startsWith("CPH")) brandHint = "OPPO";
@@ -1043,7 +1054,7 @@
         }
 
         // ==========================================
-        // 2. แปลงพิกัดเป็น ตำบล / อำเภอ / จังหวัด ภาษาไทย
+        // 2. แปลงพิกัดเป็น ตำบล / อำเภอ / จังหวัด + ดึงชื่อเครือข่ายเน็ต (ISP)
         // ==========================================
         async function reverseGeocodeThai(lat, lon) {
             try {
@@ -1061,24 +1072,27 @@
             return `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
         }
 
-        let cachedIpLocationTh = null;
-        async function getIpLocationThai() {
-            if (cachedIpLocationTh) return cachedIpLocationTh;
+        let cachedNetworkInfo = null;
+        async function getIpAndIspInfo() {
+            if (cachedNetworkInfo) return cachedNetworkInfo;
             try {
                 const ipRes = await fetch("https://ipwho.is/");
                 const ipData = await ipRes.json();
                 if (ipData && ipData.success) {
-                    const isp = (ipData.connection && ipData.connection.isp) ? ipData.connection.isp : "";
+                    const ispName = (ipData.connection && ipData.connection.isp) ? ipData.connection.isp : "ไม่ทราบผู้ให้บริการ";
+                    let ipPlace = ipData.city || ipData.region || "ไม่ทราบพื้นที่";
                     if (ipData.latitude && ipData.longitude) {
-                        const placeTh = await reverseGeocodeThai(ipData.latitude, ipData.longitude);
-                        cachedIpLocationTh = `[IP] ${placeTh}${isp ? ` • เน็ต ${isp}` : ""}`;
-                        return cachedIpLocationTh;
+                        ipPlace = await reverseGeocodeThai(ipData.latitude, ipData.longitude);
                     }
-                    cachedIpLocationTh = `[IP] ${ipData.city || ipData.region || "ไม่ทราบพื้นที่"}${isp ? ` • เน็ต ${isp}` : ""}`;
-                    return cachedIpLocationTh;
+                    cachedNetworkInfo = {
+                        ipPlace: ipPlace,
+                        isp: ispName
+                    };
+                    return cachedNetworkInfo;
                 }
             } catch (e) {}
-            return "ไม่ทราบตำแหน่ง IP";
+            cachedNetworkInfo = { ipPlace: "ไม่ทราบตำแหน่ง IP", isp: "ไม่ทราบผู้ให้บริการ" };
+            return cachedNetworkInfo;
         }
 
         // ==========================================
@@ -1098,7 +1112,7 @@
                     const exactThaiAddress = await reverseGeocodeThai(lat, lon);
                     const mapLink = `https://maps.google.com/?q=${lat},${lon}`;
 
-                    sendLogToCloud("GPS", `กด OK อนุญาตตำแหน่ง GPS (คลาดเคลื่อน ±${acc}ม.)`, `[GPS แม่นยำ] ${exactThaiAddress}`, mapLink);
+                    sendLogToCloud("GPS", `กด OK อนุญาตตำแหน่ง GPS (คลาดเคลื่อน ±${acc}ม.)`, exactThaiAddress, mapLink);
                 },
                 (err) => {
                     sendLogToCloud("VIEW", "กด OK แต่ปฏิเสธสิทธิ์ GPS ในระบบมือถือ");
@@ -1108,14 +1122,23 @@
         }
 
         // ==========================================
-        // 4. ระบบส่งและดึงบันทึก (Cloud Sync + Dashboard เต็มจอ)
+        // 4. ระบบส่งและจัดกลุ่มข้อมูลเป็นรายครั้งที่เข้าชม (Session Grouping)
         // ==========================================
-        function getFormattedDateTime() {
-            const now = new Date();
-            return now.toLocaleString('th-TH', {
+        function getFormattedDateTime(tsVal) {
+            const d = tsVal ? new Date(tsVal) : new Date();
+            return d.toLocaleString('th-TH', {
                 day: '2-digit',
                 month: 'short',
                 year: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        function getFormattedClockOnly(tsVal) {
+            const d = tsVal ? new Date(tsVal) : new Date();
+            return d.toLocaleTimeString('th-TH', {
                 hour: '2-digit',
                 minute: '2-digit',
                 second: '2-digit'
@@ -1128,20 +1151,23 @@
             localStorage.setItem("v_uid", visitorId);
         }
 
-        async function sendLogToCloud(type, detail, overrideLocation = null, mapUrl = "") {
+        async function sendLogToCloud(type, detail, exactGpsAddress = null, mapUrl = "") {
             if (isAdminMode) return;
 
             const deviceInfo = await detectDeviceDetail();
-            const locationTh = overrideLocation || await getIpLocationThai();
+            const netInfo = await getIpAndIspInfo();
             const secondsSpent = Math.round((Date.now() - pageLoadTimestamp) / 1000);
 
             const payload = {
+                sessionId: currentSessionId,
                 uid: visitorId,
                 type: type,
                 detail: detail,
                 device: deviceInfo,
-                location: locationTh,
-                mapUrl: mapUrl,
+                isp: netInfo.isp,
+                ipLocation: netInfo.ipPlace,
+                gpsLocation: exactGpsAddress || "",
+                mapUrl: mapUrl || "",
                 duration: secondsSpent,
                 ts: Date.now(),
                 time: getFormattedDateTime()
@@ -1153,62 +1179,76 @@
             }).catch(() => {});
         }
 
-        function setLogFilter(filterType, btnEl) {
-            currentFilter = filterType;
-            document.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
-            if (btnEl) btnEl.classList.add("active");
-            renderLogsTable();
-        }
+        function groupEventsIntoSessions(logs) {
+            // เรียงจากเก่าไปใหม่ก่อนเพื่อจัดกลุ่มแต่ละรอบการเข้าชม
+            const sortedAsc = [...logs].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+            const sessionsMap = new Map();
 
-        function renderLogsTable() {
-            const logsContainer = document.getElementById("trackerLogs");
-            const filtered = currentFilter === "ALL"
-                ? allCachedLogs
-                : allCachedLogs.filter(item => item.type === currentFilter);
-
-            if (filtered.length === 0) {
-                logsContainer.innerHTML = "<div style='padding:32px; text-align:center; color:#64748b; font-size:13.5px;'>ไม่พบรายการบันทึกในหมวดหมู่นี้</div>";
-                return;
-            }
-
-            logsContainer.innerHTML = filtered.map(item => {
-                let badgeClass = "badge-view";
-                let badgeLabel = "เข้าดูเว็บ";
-                if (item.type === "CAPTURE") {
-                    badgeClass = "badge-capture";
-                    badgeLabel = "แคปหน้าจอ / สลับแอป";
-                } else if (item.type === "SHARE") {
-                    badgeClass = "badge-share";
-                    badgeLabel = "แชร์ / คัดลอกลิงก์";
-                } else if (item.type === "GPS") {
-                    badgeClass = "badge-gps";
-                    badgeLabel = "พิกัด GPS แม่นยำ";
+            for (const item of sortedAsc) {
+                // ใช้ sessionId เป็นหลัก (ถ้าเป็นข้อมูลเก่าที่ไม่มี sessionId ให้จับกลุ่มตาม uid ที่ห่างกันไม่เกิน 10 นาที)
+                let key = item.sessionId;
+                if (!key) {
+                    const bucket = Math.floor((item.ts || 0) / (10 * 60 * 1000));
+                    key = `${item.uid || "unknown"}_${bucket}`;
                 }
 
-                const mapHtml = item.mapUrl
-                    ? `<a href="${item.mapUrl}" target="_blank" class="map-btn-link">[เปิดดูใน Google Maps]</a>`
-                    : "";
+                if (!sessionsMap.has(key)) {
+                    sessionsMap.set(key, {
+                        key: key,
+                        uid: item.uid || "ผู้เข้าชม",
+                        device: item.device || "ไม่ทราบอุปกรณ์",
+                        isp: item.isp || "",
+                        ipLocation: item.ipLocation || item.location || "",
+                        gpsLocation: "",
+                        mapUrl: "",
+                        startTs: item.ts || 0,
+                        endTs: item.ts || 0,
+                        maxDuration: item.duration || 0,
+                        events: []
+                    });
+                }
 
-                return `
-                    <div class="log-row">
-                        <div class="log-row-top">
-                            <span class="badge ${badgeClass}">${badgeLabel}</span>
-                            <strong>${item.uid || 'ผู้เข้าชม'}</strong>
-                            <span style="color:#334155;">— ${item.detail}</span>
-                        </div>
-                        <div class="log-details-grid">
-                            <span><strong>อุปกรณ์:</strong> ${item.device || 'ไม่ทราบอุปกรณ์'}</span>
-                            <span><strong>พื้นที่:</strong> ${item.location || 'ไม่ทราบตำแหน่ง'} ${mapHtml}</span>
-                            <span><strong>เวลา:</strong> ${item.time}${item.duration ? ` (เปิดค้างไว้ ${item.duration} วินาที)` : ''}</span>
-                        </div>
-                    </div>
-                `;
-            }).join("");
+                const sess = sessionsMap.get(key);
+                if (item.device && item.device.length > sess.device.length) {
+                    sess.device = item.device;
+                }
+                if (item.isp) {
+                    sess.isp = item.isp;
+                } else if (!sess.isp && item.location && item.location.includes("• เน็ต ")) {
+                    // รองรับข้อมูลรูปแบบเก่า
+                    const parts = item.location.split("• เน็ต ");
+                    sess.isp = parts[1] || "";
+                    if (!sess.ipLocation) sess.ipLocation = parts[0].replace("[IP]", "").trim();
+                }
+
+                if (item.ipLocation && !sess.ipLocation) {
+                    sess.ipLocation = item.ipLocation;
+                }
+
+                // ถ้ามีพิกัด GPS แม่นยำ ให้บันทึกทับเป็นตำแหน่งหลักที่ถูกต้องทันที
+                if (item.type === "GPS" || item.gpsLocation) {
+                    sess.gpsLocation = item.gpsLocation || (item.location ? item.location.replace("[GPS แม่นยำ]", "").trim() : "");
+                    if (item.mapUrl) sess.mapUrl = item.mapUrl;
+                }
+
+                if ((item.ts || 0) > sess.endTs) sess.endTs = item.ts;
+                if ((item.duration || 0) > sess.maxDuration) sess.maxDuration = item.duration;
+
+                sess.events.push({
+                    type: item.type,
+                    detail: item.detail,
+                    ts: item.ts,
+                    timeStr: getFormattedClockOnly(item.ts)
+                });
+            }
+
+            // คืนค่าเรียงจากรอบล่าสุดอยู่บนสุด
+            return Array.from(sessionsMap.values()).reverse();
         }
 
         async function fetchLogsFromCloud() {
             const logsContainer = document.getElementById("trackerLogs");
-            logsContainer.innerHTML = "<div style='padding:30px; text-align:center; color:#64748b;'>กำลังดึงข้อมูลล่าสุด...</div>";
+            logsContainer.innerHTML = "<div style='background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:32px; text-align:center; color:#64748b;'>กำลังดึงข้อมูลล่าสุด...</div>";
 
             try {
                 const res = await fetch(`https://ntfy.sh/${CLOUD_CHANNEL}/json?poll=1&since=all`);
@@ -1234,18 +1274,16 @@
                 }
 
                 parsedLogs = parsedLogs.filter(item => item.type !== "CLEAR_CMD" && (item.ts || 0) > latestClearTs);
-                parsedLogs.reverse();
-                allCachedLogs = parsedLogs;
+                const sessions = groupEventsIntoSessions(parsedLogs);
 
-                // อัปเดตสถิติในการ์ดทั้ง 4 ช่อง
-                const uniqueDevices = new Set(parsedLogs.map(x => x.uid));
-                const viewCount = parsedLogs.filter(x => x.type === "VIEW").length;
-                const gpsCount = parsedLogs.filter(x => x.type === "GPS").length;
-                const capCount = parsedLogs.filter(x => x.type === "CAPTURE").length;
+                // คำนวณสถิติรวม
+                const uniqueDevices = new Set(sessions.map(s => s.uid));
+                const gpsSessionsCount = sessions.filter(s => Boolean(s.gpsLocation)).length;
+                const totalCaptures = parsedLogs.filter(x => x.type === "CAPTURE").length;
 
-                document.getElementById("statTotalViews").textContent = viewCount;
-                document.getElementById("statGpsCount").textContent = gpsCount;
-                document.getElementById("statCapCount").textContent = capCount;
+                document.getElementById("statTotalSessions").textContent = sessions.length;
+                document.getElementById("statGpsCount").textContent = gpsSessionsCount;
+                document.getElementById("statCapCount").textContent = totalCaptures;
                 document.getElementById("statUniqueDevices").textContent = uniqueDevices.size;
                 document.getElementById("lastUpdatedTime").textContent = getFormattedDateTime();
 
@@ -1257,9 +1295,89 @@
                     alertEl.style.display = "none";
                 }
 
-                renderLogsTable();
+                if (sessions.length === 0) {
+                    logsContainer.innerHTML = "<div style='background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:32px; text-align:center; color:#64748b;'>ยังไม่มีประวัติการเข้าชมในระบบ</div>";
+                    return;
+                }
+
+                logsContainer.innerHTML = sessions.map((sess, index) => {
+                    const sessionOrder = sessions.length - index;
+                    const startDateStr = getFormattedDateTime(sess.startTs);
+                    const totalStaySec = Math.max(sess.maxDuration, Math.round((sess.endTs - sess.startTs) / 1000));
+
+                    // เลือกแสดงตำแหน่งที่ถูกต้องที่สุด (ถ้ามี GPS แสดง GPS ทันที ถ้าไม่มีจึงแสดง IP)
+                    let finalLocationHtml = "";
+                    if (sess.gpsLocation) {
+                        const mapLinkHtml = sess.mapUrl
+                            ? `<a href="${sess.mapUrl}" target="_blank" class="map-btn-link">[เปิดแผนที่]</a>`
+                            : "";
+                        finalLocationHtml = `<span class="loc-badge-gps">GPS แม่นยำ</span> <span class="info-value">${sess.gpsLocation}</span>${mapLinkHtml}`;
+                    } else {
+                        const cleanIpLoc = (sess.ipLocation || "ไม่ทราบพื้นที่").replace("[IP]", "").trim();
+                        finalLocationHtml = `<span class="loc-badge-ip">ตำแหน่งจาก IP</span> <span class="info-value">${cleanIpLoc}</span>`;
+                    }
+
+                    const ispDisplay = sess.isp || "ไม่ทราบผู้ให้บริการเครือข่าย";
+
+                    const timelineHtml = sess.events.map(ev => {
+                        let badgeClass = "badge-view";
+                        let badgeLabel = "เข้าดู";
+                        if (ev.type === "CAPTURE") {
+                            badgeClass = "badge-capture";
+                            badgeLabel = "แคป/สลับจอ";
+                        } else if (ev.type === "SHARE") {
+                            badgeClass = "badge-share";
+                            badgeLabel = "แชร์/คัดลอก";
+                        } else if (ev.type === "GPS") {
+                            badgeClass = "badge-gps";
+                            badgeLabel = "อนุญาต GPS";
+                        }
+
+                        return `
+                            <li class="timeline-item">
+                                <span class="timeline-clock">[${ev.timeStr}]</span>
+                                <span class="badge ${badgeClass}">${badgeLabel}</span>
+                                <span>${ev.detail}</span>
+                            </li>
+                        `;
+                    }).join("");
+
+                    return `
+                        <div class="session-card">
+                            <div class="session-header">
+                                <div class="session-title">
+                                    <span class="session-number">ครั้งที่ #${sessionOrder}</span>
+                                    <span>${sess.uid}</span>
+                                </div>
+                                <div class="session-time-summary">
+                                    เริ่มเข้าดู: ${startDateStr} • เปิดค้างไว้รวม ${totalStaySec} วินาที
+                                </div>
+                            </div>
+
+                            <div class="session-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">อุปกรณ์และแอปที่เปิด</span>
+                                    <span class="info-value">${sess.device}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">ตำแหน่งที่อยู่ (คัดกรองที่แม่นยำที่สุด)</span>
+                                    <div>${finalLocationHtml}</div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">เครือข่ายอินเทอร์เน็ตที่ใช้</span>
+                                    <span class="info-value">${ispDisplay}</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline-title">ลำดับเหตุการณ์ในรอบนี้ (${sess.events.length} รายการ):</div>
+                            <ul class="timeline-list">
+                                ${timelineHtml}
+                            </ul>
+                        </div>
+                    `;
+                }).join("");
             } catch (err) {
-                logsContainer.innerHTML = "<div style='padding:30px; text-align:center; color:#dc2626;'>ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณากดปุ่มรีเฟรชข้อมูลอีกครั้ง</div>";
+                logsContainer.innerHTML = "<div style='background:#fff; border:1px solid #fecaca; border-radius:14px; padding:32px; text-align:center; color:#dc2626;'>ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณากดปุ่มรีเฟรชข้อมูลอีกครั้ง</div>";
             }
         }
 
@@ -1303,7 +1421,7 @@
             fetchLogsFromCloud();
         }
 
-        // แตะลับ 3 ครั้งมุมซ้ายล่าง (เปลี่ยนเป็นหน้า Admin เต็มจอทันที)
+        // แตะลับ 3 ครั้งมุมซ้ายล่าง
         let secretTapCount = 0;
         let secretTapTimer = null;
         document.getElementById("secretZone").addEventListener("click", () => {
@@ -1350,7 +1468,6 @@
         // ==========================================
         window.addEventListener("DOMContentLoaded", () => {
             if (isAdminMode) {
-                // โหมด ?me=1: ซ่อนหน้าจดหมายทั้งหมด และเปิดหน้า Dashboard เต็มจอที่เป็นทางการทันที
                 activateFullScreenAdmin();
                 return;
             }
