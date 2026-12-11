@@ -246,7 +246,7 @@
             bottom: 12px;
             left: 12px;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(8px);
             border: 1px solid #ffd1df;
             border-radius: 20px;
@@ -255,7 +255,7 @@
             color: #d94370;
             font-weight: 500;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
             user-select: none;
         }
 
@@ -270,9 +270,9 @@
             position: fixed;
             bottom: 48px;
             left: 12px;
-            width: 340px;
+            width: 350px;
             max-width: calc(100vw - 24px);
-            max-height: 400px;
+            max-height: 430px;
             overflow-y: auto;
             z-index: 1001;
             background: rgba(255, 255, 255, 0.98);
@@ -280,7 +280,7 @@
             border: 1.5px solid #ffb3c6;
             border-radius: 18px;
             padding: 15px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
             text-align: left;
             font-size: 12px;
             color: #444;
@@ -300,17 +300,39 @@
             margin-bottom: 8px;
             font-weight: 600;
             color: #e75480;
+            gap: 6px;
         }
 
-        .refresh-btn {
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .action-btn {
             background: #fff0f5;
             border: 1px solid #ffb3c6;
             color: #e75480;
             border-radius: 8px;
-            padding: 2px 8px;
+            padding: 2px 7px;
             font-size: 11px;
             cursor: pointer;
             font-family: 'Prompt', sans-serif;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #ffe0ea;
+        }
+
+        .action-btn.danger {
+            background: #fff5f5;
+            border-color: #ffa8a8;
+            color: #e03131;
+        }
+
+        .action-btn.danger:hover {
+            background: #ffe3e3;
         }
 
         .tracker-log-item {
@@ -324,7 +346,7 @@
         }
 
         .log-meta {
-            color: #666;
+            color: #555;
             font-size: 11px;
             margin-top: 2px;
         }
@@ -332,6 +354,16 @@
         .tag-capture {
             display: inline-block;
             background: #ff4d6d;
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .tag-share {
+            display: inline-block;
+            background: #f59f00;
             color: #fff;
             font-size: 10px;
             padding: 1px 6px;
@@ -347,6 +379,30 @@
             padding: 1px 6px;
             border-radius: 6px;
             font-weight: 500;
+        }
+
+        /* กล่องใส่รหัสผ่านก่อนล้างข้อมูล */
+        .clear-box {
+            display: none;
+            background: #fff5f7;
+            border: 1px solid #ffc9d6;
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 8px;
+        }
+
+        .clear-box.show {
+            display: block;
+        }
+
+        .clear-box input {
+            width: 120px;
+            padding: 4px 8px;
+            border: 1px solid #ffb3c6;
+            border-radius: 6px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            outline: none;
         }
 
         /* ==============================
@@ -408,20 +464,33 @@
 
     <!-- ปุ่มมุมซ้ายล่างสุด -->
     <div class="tracker-badge" id="trackerBadge" onclick="toggleTrackerModal()">
-        👁️ <span id="viewCountText">0</span> | 📸 <span id="capCountText">0</span>
+        👁️ <span id="viewCountText">0</span> | 📸 <span id="capCountText">0</span> | 🔗 <span id="shareCountText">0</span>
     </div>
 
     <div class="tracker-modal" id="trackerModal">
         <div class="tracker-header">
-            <span>📊 บันทึกการเข้าดู & แคปหน้าจอ</span>
-            <div>
-                <button type="button" class="refresh-btn" onclick="fetchLogsFromCloud()">รีเฟรช</button>
-                <span style="cursor:pointer; margin-left:8px;" onclick="toggleTrackerModal()">✕</span>
+            <span>📊 บันทึกการเข้าดูเว็บ</span>
+            <div class="header-actions">
+                <button type="button" class="action-btn" onclick="fetchLogsFromCloud()">รีเฟรช</button>
+                <button type="button" class="action-btn danger" onclick="toggleClearBox()">🗑️ ล้างประวัติ</button>
+                <span style="cursor:pointer; margin-left:4px;" onclick="toggleTrackerModal()">✕</span>
             </div>
         </div>
+
+        <!-- กล่องกรอกรหัสผ่านก่อนล้างข้อมูล -->
+        <div class="clear-box" id="clearBox">
+            <div style="margin-bottom:5px; color:#d94370; font-weight:500;">ใส่รหัสผ่านเพื่อล้างข้อมูลทั้งหมด:</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+                <input type="password" id="clearPassInput" placeholder="รหัสผ่าน..." inputmode="numeric">
+                <button type="button" class="action-btn danger" onclick="confirmClearLogs()">ยืนยันลบ</button>
+                <button type="button" class="action-btn" onclick="toggleClearBox()">ยกเลิก</button>
+            </div>
+            <div id="clearStatusMsg" style="font-size:11px; margin-top:4px; color:#e03131;"></div>
+        </div>
+
         <div id="trackerLogs">กำลังโหลดข้อมูล...</div>
         <div style="margin-top:8px; font-size:10px; color:#999; line-height:1.45;">
-            *รุ่นมือถือและจังหวัดประเมินจากขนาดจอและ IP อัตโนมัติโดยไม่ขึ้นป๊อปอัปขออนุญาต (ระบบมือถือปิดกั้นชื่อรุ่นย่อยและระดับตำบลเพื่อความเป็นส่วนตัว)
+            *ประเมินรุ่นมือถือและพื้นที่ ตำบล/อำเภอ/จังหวัด จาก IP อัตโนมัติโดยไม่ขึ้นป๊อปอัปขออนุญาต (หากอีกฝ่ายเปิดลิงก์จากคนละเครื่องจะขึ้นรหัสผู้เข้าชมใหม่ เพื่อช่วยดูว่ามีการส่งต่อลิงก์หรือไม่)
         </div>
     </div>
 
@@ -492,6 +561,7 @@
     ============================== -->
     <script>
         const CLOUD_CHANNEL = "wacky_msg_log_948271_th";
+        const CLEAR_PASSWORD = "54321";
         const isAdminMode = new URLSearchParams(window.location.search).get("me") === "1";
         const pageLoadTimestamp = Date.now();
 
@@ -527,7 +597,6 @@
             const ua = navigator.userAgent;
             const w = Math.min(window.screen.width, window.screen.height);
             const h = Math.max(window.screen.width, window.screen.height);
-            const dpr = window.devicePixelRatio || 1;
 
             let app = "เบราว์เซอร์ทั่วไป";
             if (/Instagram/i.test(ua)) app = "เปิดผ่าน IG";
@@ -554,7 +623,7 @@
 
             if (/iPad/i.test(ua)) return `iPad (${app})`;
 
-            // ฝั่ง Android: ลองดึงรหัสรุ่นจาก User-Agent หรือ Client Hints
+            // ฝั่ง Android: ดึงรหัสรุ่นจาก User-Agent หรือ Client Hints
             if (/Android/i.test(ua)) {
                 let rawModel = "";
                 const match = ua.match(/Android\s[\d.]+;\s([^;)]+)/i);
@@ -577,7 +646,8 @@
                     "SM-S918": "Samsung Galaxy S23 Ultra",
                     "SM-S911": "Samsung Galaxy S23",
                     "SM-A556": "Samsung Galaxy A55",
-                    "SM-A546": "Samsung Galaxy A54"
+                    "SM-A546": "Samsung Galaxy A54",
+                    "SM-A356": "Samsung Galaxy A35"
                 };
 
                 let friendlyModel = "มือถือ Android";
@@ -599,112 +669,42 @@
         }
 
         // ==========================================
-        // 2. ดึงตำแหน่งเป็นภาษาไทย (ระดับจังหวัด/พื้นที่ + เครือข่าย)
+        // 2. ดึงตำแหน่งเป็นภาษาไทย (ตำบล / อำเภอ / จังหวัด จากพิกัด IP)
         // ==========================================
-        const provinceThMap = {
-            "Bangkok": "กรุงเทพมหานคร",
-            "Pathum Thani": "ปทุมธานี",
-            "Nonthaburi": "นนทบุรี",
-            "Samut Prakan": "สมุทรปราการ",
-            "Samut Sakhon": "สมุทรสาคร",
-            "Nakhon Pathom": "นครปฐม",
-            "Phra Nakhon Si Ayutthaya": "พระนครศรีอยุธยา",
-            "Chon Buri": "ชลบุรี",
-            "Chonburi": "ชลบุรี",
-            "Rayong": "ระยอง",
-            "Chiang Mai": "เชียงใหม่",
-            "Chiang Rai": "เชียงราย",
-            "Khon Kaen": "ขอนแก่น",
-            "Nakhon Ratchasima": "นครราชสีมา",
-            "Ubon Ratchathani": "อุบลราชธานี",
-            "Udon Thani": "อุดรธานี",
-            "Phuket": "ภูเก็ต",
-            "Songkhla": "สงขลา",
-            "Surat Thani": "สุราษฎร์ธานี",
-            "Nakhon Si Thammarat": "นครศรีธรรมราช",
-            "Phitsanulok": "พิษณุโลก",
-            "Nakhon Sawan": "นครสวรรค์",
-            "Ratchaburi": "ราชบุรี",
-            "Kanchanaburi": "กาญจนบุรี",
-            "Saraburi": "สระบุรี",
-            "Chachoengsao": "ฉะเชิงเทรา",
-            "Prachuap Khiri Khan": "ประจวบคีรีขันธ์",
-            "Phetchaburi": "เพชรบุรี",
-            "Buriram": "บุรีรัมย์",
-            "Buri Ram": "บุรีรัมย์",
-            "Surin": "สุรินทร์",
-            "Sisaket": "ศรีสะเกษ",
-            "Si Sa Ket": "ศรีสะเกษ",
-            "Roi Et": "ร้อยเอ็ด",
-            "Maha Sarakham": "มหาสารคาม",
-            "Kalasin": "กาฬสินธุ์",
-            "Sakon Nakhon": "สกลนคร",
-            "Nakhon Phanom": "นครพนม",
-            "Nong Khai": "หนองคาย",
-            "Loei": "เลย",
-            "Chaiyaphum": "ชัยภูมิ",
-            "Lampang": "ลำปาง",
-            "Lamphun": "ลำพูน",
-            "Phrae": "แพร่",
-            "Nan": "น่าน",
-            "Phayao": "พะเยา",
-            "Mae Hong Son": "แม่ฮ่องสอน",
-            "Uttaradit": "อุตรดิตถ์",
-            "Sukhothai": "สุโขทัย",
-            "Tak": "ตาก",
-            "Kamphaeng Phet": "กำแพงเพชร",
-            "Phichit": "พิจิตร",
-            "Phetchabun": "เพชรบูรณ์",
-            "Uthai Thani": "อุทัยธานี",
-            "Chai Nat": "ชัยนาท",
-            "Sing Buri": "สิงห์บุรี",
-            "Ang Thong": "อ่างทอง",
-            "Lop Buri": "ลพบุรี",
-            "Lopburi": "ลพบุรี",
-            "Nakhon Nayok": "นครนายก",
-            "Prachin Buri": "ปราจีนบุรี",
-            "Sa Kaeo": "สระแก้ว",
-            "Chanthaburi": "จันทบุรี",
-            "Trat": "ตราด",
-            "Samut Songkhram": "สมุทรสงคราม",
-            "Suphan Buri": "สุพรรณบุรี",
-            "Chumphon": "ชุมพร",
-            "Ranong": "ระนอง",
-            "Phangnga": "พังงา",
-            "Phang Nga": "พังงา",
-            "Krabi": "กระบี่",
-            "Trang": "ตรัง",
-            "Phatthalung": "พัทลุง",
-            "Satun": "สตูล",
-            "Pattani": "ปัตตานี",
-            "Yala": "ยะลา",
-            "Narathiwat": "นราธิวาส",
-            "Mukdahan": "มุกดาหาร",
-            "Yasothon": "ยโสธร",
-            "Amnat Charoen": "อำนาจเจริญ",
-            "Bueng Kan": "บึงกาฬ",
-            "Nong Bua Lam Phu": "หนองบัวลำภู"
-        };
-
-        function translateProvinceToThai(regionName, cityName) {
-            const raw = (regionName || cityName || "").trim();
-            if (!raw) return "ไม่ทราบจังหวัด";
-            if (provinceThMap[raw]) return `จ.${provinceThMap[raw]}`;
-            if (cityName && provinceThMap[cityName.trim()]) return `จ.${provinceThMap[cityName.trim()]}`;
-            return `พื้นที่ ${raw}`;
-        }
-
         let cachedLocationTh = null;
         async function getThaiLocation() {
             if (cachedLocationTh) return cachedLocationTh;
             try {
-                const res = await fetch("https://ipwho.is/");
-                const data = await res.json();
-                if (data && data.success) {
-                    const provTh = translateProvinceToThai(data.region, data.city);
-                    const countryTh = data.country_code === "TH" ? "ประเทศไทย" : (data.country || "");
-                    const isp = (data.connection && data.connection.isp) ? data.connection.isp : "";
-                    cachedLocationTh = `${provTh} ${countryTh}${isp ? ` • เน็ต ${isp}` : ""}`.trim();
+                // ดึงพิกัดคร่าวๆ และเครือข่ายจาก IP
+                const ipRes = await fetch("https://ipwho.is/");
+                const ipData = await ipRes.json();
+
+                if (ipData && ipData.success) {
+                    const isp = (ipData.connection && ipData.connection.isp) ? ipData.connection.isp : "";
+
+                    // แปลงพิกัดละติจูด/ลองจิจูดของ IP เป็นชื่อ ตำบล/อำเภอ/จังหวัด ภาษาไทย
+                    if (ipData.latitude && ipData.longitude) {
+                        try {
+                            const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${ipData.latitude}&lon=${ipData.longitude}&accept-language=th`);
+                            const geoData = await geoRes.json();
+                            if (geoData && geoData.address) {
+                                const addr = geoData.address;
+                                const subdistrict = addr.suburb || addr.quarter || addr.village || addr.hamlet || "";
+                                const district = addr.city_district || addr.district || addr.county || "";
+                                const province = addr.province || addr.state || addr.city || "";
+
+                                const parts = [subdistrict, district, province].filter(Boolean);
+                                if (parts.length > 0) {
+                                    cachedLocationTh = `${parts.join(" ")}${isp ? ` • เน็ต ${isp}` : ""}`;
+                                    return cachedLocationTh;
+                                }
+                            }
+                        } catch (e) {}
+                    }
+
+                    // สำรองหากแปลงพิกัดย่อยไม่สำเร็จ
+                    const fallbackCity = ipData.city || ipData.region || "ไม่ทราบพื้นที่";
+                    cachedLocationTh = `${fallbackCity}${isp ? ` • เน็ต ${isp}` : ""}`;
                     return cachedLocationTh;
                 }
             } catch (e) {}
@@ -722,10 +722,10 @@
             });
         }
 
-        // รหัสประจำเครื่องผู้เข้าชม
+        // รหัสประจำเครื่องผู้เข้าชม (ใช้แยกคนเข้าชมแต่ละเครื่องว่ามีการส่งต่อลิงก์ให้เพื่อนดูไหม)
         let visitorId = localStorage.getItem("v_uid");
         if (!visitorId) {
-            visitorId = "ผู้เข้าชม #" + Math.floor(1000 + Math.random() * 9000);
+            visitorId = "เครื่องที่ #" + Math.floor(1000 + Math.random() * 9000);
             localStorage.setItem("v_uid", visitorId);
         }
 
@@ -747,6 +747,7 @@
                 device: deviceInfo,
                 location: locationTh,
                 duration: secondsSpent,
+                ts: Date.now(),
                 time: getFormattedDateTime()
             };
 
@@ -756,7 +757,7 @@
             }).catch(() => {});
         }
 
-        // ดึงบันทึกทั้งหมดจากคลาวด์มาแสดงมุมซ้ายล่าง
+        // ดึงบันทึกทั้งหมดจากคลาวด์มาแสดงมุมซ้ายล่าง (กรองเฉพาะรายการหลังจากเวลาที่กดล้างประวัติล่าสุด)
         async function fetchLogsFromCloud() {
             const logsContainer = document.getElementById("trackerLogs");
             logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:10px;'>กำลังดึงข้อมูลล่าสุด...</div>";
@@ -765,42 +766,70 @@
                 const res = await fetch(`https://ntfy.sh/${CLOUD_CHANNEL}/json?poll=1&since=all`);
                 const text = await res.text();
                 const lines = text.trim().split("\n");
-                const parsedLogs = [];
+                let parsedLogs = [];
+                let latestClearTs = parseInt(localStorage.getItem("clear_after_ts") || "0", 10);
 
                 for (const line of lines) {
                     if (!line) continue;
                     const obj = JSON.parse(line);
                     if (obj.event === "message" && obj.message) {
                         try {
-                            parsedLogs.push(JSON.parse(obj.message));
+                            const data = JSON.parse(obj.message);
+                            if (data.type === "CLEAR_CMD" && data.ts > latestClearTs) {
+                                latestClearTs = data.ts;
+                                localStorage.setItem("clear_after_ts", latestClearTs.toString());
+                            } else {
+                                parsedLogs.push(data);
+                            }
                         } catch (e) {}
                     }
                 }
 
+                // กรองเอาเฉพาะรายการที่เกิดขึ้นหลังจากการกดล้างประวัติครั้งล่าสุด
+                parsedLogs = parsedLogs.filter(item => item.type !== "CLEAR_CMD" && (item.ts || 0) > latestClearTs);
                 parsedLogs.reverse();
 
+                // ตรวจสอบว่ามีหลายเครื่องเข้ามาดูหรือไม่ (บ่งชี้ว่ามีการแชร์ลิงก์ต่อ)
+                const uniqueDevices = new Set(parsedLogs.map(x => x.uid));
                 const viewCount = parsedLogs.filter(x => x.type === "VIEW").length;
                 const capCount = parsedLogs.filter(x => x.type === "CAPTURE").length;
+                const shareCount = parsedLogs.filter(x => x.type === "SHARE").length + (uniqueDevices.size > 1 ? uniqueDevices.size - 1 : 0);
 
                 document.getElementById("viewCountText").textContent = viewCount;
                 document.getElementById("capCountText").textContent = capCount;
+                document.getElementById("shareCountText").textContent = shareCount;
 
                 if (parsedLogs.length === 0) {
-                    logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:12px;'>ยังไม่มีคนกดเข้าดูลิงก์นี้ครับ</div>";
+                    logsContainer.innerHTML = "<div style='color:#999; text-align:center; padding:12px;'>ยังไม่มีประวัติการเข้าดูครับ</div>";
                     return;
                 }
 
-                logsContainer.innerHTML = parsedLogs.map(item => `
-                    <div class="tracker-log-item">
-                        <span class="${item.type === 'CAPTURE' ? 'tag-capture' : 'tag-view'}">
-                            ${item.type === 'CAPTURE' ? '📸 แคป/สลับจอ' : '👁️ เข้าดู'}
-                        </span>
-                        <strong>${item.uid || 'ผู้เข้าชม'}</strong> : ${item.detail}
-                        <div class="log-meta">📱 อุปกรณ์: ${item.device}</div>
-                        <div class="log-meta">📍 ตำแหน่ง: ${item.location || 'ไม่ทราบตำแหน่ง'}</div>
-                        <div class="log-meta">⏰ เวลา: ${item.time}${item.duration ? ` (เปิดค้างไว้ ${item.duration} วิ)` : ''}</div>
-                    </div>
-                `).join("");
+                let alertBanner = "";
+                if (uniqueDevices.size > 1) {
+                    alertBanner = `<div style="background:#fff3bf; color:#d9480f; padding:6px 8px; border-radius:8px; margin-bottom:8px; font-size:11px; font-weight:500;">⚠️ พบการเปิดลิงก์จาก ${uniqueDevices.size} เครื่อง (อาจมีการแชร์ลิงก์ส่งต่อ)</div>`;
+                }
+
+                logsContainer.innerHTML = alertBanner + parsedLogs.map(item => {
+                    let tagClass = "tag-view";
+                    let tagLabel = "👁️ เข้าดู";
+                    if (item.type === "CAPTURE") {
+                        tagClass = "tag-capture";
+                        tagLabel = "📸 แคป/สลับจอ";
+                    } else if (item.type === "SHARE") {
+                        tagClass = "tag-share";
+                        tagLabel = "🔗 แชร์/คัดลอก";
+                    }
+
+                    return `
+                        <div class="tracker-log-item">
+                            <span class="${tagClass}">${tagLabel}</span>
+                            <strong>${item.uid || 'ผู้เข้าชม'}</strong> : ${item.detail}
+                            <div class="log-meta">📱 อุปกรณ์: ${item.device}</div>
+                            <div class="log-meta">📍 พื้นที่: ${item.location || 'ไม่ทราบตำแหน่ง'}</div>
+                            <div class="log-meta">⏰ เวลา: ${item.time}${item.duration ? ` (เปิดค้างไว้ ${item.duration} วิ)` : ''}</div>
+                        </div>
+                    `;
+                }).join("");
             } catch (err) {
                 logsContainer.innerHTML = "<div style='color:#d94370; padding:10px;'>ไม่สามารถเชื่อมต่อข้อมูลได้ ลองกดรีเฟรชอีกครั้ง</div>";
             }
@@ -812,6 +841,43 @@
             if (modal.classList.contains("open")) {
                 fetchLogsFromCloud();
             }
+        }
+
+        // ==========================================
+        // 3. ระบบล้างประวัติพร้อมรหัสผ่าน (54321)
+        // ==========================================
+        function toggleClearBox() {
+            const box = document.getElementById("clearBox");
+            box.classList.toggle("show");
+            document.getElementById("clearPassInput").value = "";
+            document.getElementById("clearStatusMsg").textContent = "";
+            if (box.classList.contains("show")) {
+                document.getElementById("clearPassInput").focus();
+            }
+        }
+
+        async function confirmClearLogs() {
+            const inputVal = document.getElementById("clearPassInput").value.trim();
+            const statusMsg = document.getElementById("clearStatusMsg");
+
+            if (inputVal !== CLEAR_PASSWORD) {
+                statusMsg.textContent = "❌ รหัสผ่านไม่ถูกต้อง";
+                return;
+            }
+
+            const nowTs = Date.now();
+            localStorage.setItem("clear_after_ts", nowTs.toString());
+
+            // ส่งคำสั่งล้างประวัติขึ้นคลาวด์ เพื่อให้ซิงก์ตรงกันทุกเครื่องที่เปิดดู
+            try {
+                await fetch(`https://ntfy.sh/${CLOUD_CHANNEL}`, {
+                    method: "POST",
+                    body: JSON.stringify({ type: "CLEAR_CMD", ts: nowTs })
+                });
+            } catch (e) {}
+
+            toggleClearBox();
+            fetchLogsFromCloud();
         }
 
         // ระบบแตะลับ 3 ครั้งที่มุมซ้ายล่างสุด
@@ -831,7 +897,7 @@
         });
 
         // ==========================================
-        // ตรวจจับพฤติกรรมคล้ายการแคปหน้าจอ
+        // 4. ตรวจจับการแคปหน้าจอ & การแชร์/คัดลอกลิงก์ต่อ
         // ==========================================
         window.addEventListener("keyup", (e) => {
             if (e.key === "PrintScreen" || ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === "3" || e.key === "4" || e.key.toLowerCase() === "s"))) {
@@ -848,8 +914,22 @@
             }
         });
 
+        // จับการคัดลอกข้อความหรือลิงก์เพื่อส่งต่อ
+        document.addEventListener("copy", () => {
+            sendLogToCloud("SHARE", "คัดลอกข้อความ/ลิงก์ในหน้าเว็บ");
+        });
+
+        // จับการกดเมนูแชร์ของระบบ (ถ้าเบราว์เซอร์รองรับ)
+        if (navigator.share) {
+            const originalShare = navigator.share.bind(navigator);
+            navigator.share = function(data) {
+                sendLogToCloud("SHARE", "กดปุ่มแชร์ลิงก์ต่อ");
+                return originalShare(data);
+            };
+        }
+
         // ==========================================
-        // โหลดหน้าเว็บ & แอนิเมชัน
+        // 5. โหลดหน้าเว็บ & แอนิเมชัน
         // ==========================================
         window.addEventListener("DOMContentLoaded", () => {
             document.getElementById("p1-title").textContent = contentData.p1Title;
